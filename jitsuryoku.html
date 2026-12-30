@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="漢文の重要語・返り点と書き下し・漢詩の決まり・故事成語・思想と文学史を、単元ごとに10問ずつ解ける4択ドリル。">
+<title>漢文実力道場</title>
+<style>
+  :root{
+    --ai:#2e3440;
+    --ai-deep:#1c2027;
+    --yamabuki:#b3924f;
+    --yamabuki-deep:#86692f;
+    --wakatake:#3f8a63;
+    --wakatake-bg:#e6f0e8;
+    --kobai:#b8483f;
+    --kobai-bg:#f6e6e2;
+    --bg:#eeede8;
+    --surface:#fbfbf9;
+    --surface-2:#e4e2da;
+    --ink:#1f2226;
+    --ink-soft:#5e6166;
+    --line:#cfccc2;
+    --shadow:rgba(31,34,38,0.12);
+    --focus:#86692f;
+    --shu:#c0392b;
+    --shu-ink:#fff8f2;
+    --kaisen:#dcd9cf;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ai:#d8d3c7;
+      --ai-deep:#f0ece2;
+      --yamabuki:#d1b06a;
+      --yamabuki-deep:#e6cd95;
+      --wakatake:#7fc39e;
+      --wakatake-bg:#1c3329;
+      --kobai:#e2938c;
+      --kobai-bg:#3a2320;
+      --bg:#141518;
+      --surface:#1c1d21;
+      --surface-2:#26272c;
+      --ink:#e8e6e1;
+      --ink-soft:#a3a19b;
+      --line:#37383e;
+      --shadow:rgba(0,0,0,0.45);
+      --focus:#d1b06a;
+      --shu:#e0654f;
+      --shu-ink:#1a0b08;
+      --kaisen:#212226;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ai:#d8d3c7;
+    --ai-deep:#f0ece2;
+    --yamabuki:#d1b06a;
+    --yamabuki-deep:#e6cd95;
+    --wakatake:#7fc39e;
+    --wakatake-bg:#1c3329;
+    --kobai:#e2938c;
+    --kobai-bg:#3a2320;
+    --bg:#141518;
+    --surface:#1c1d21;
+    --surface-2:#26272c;
+    --ink:#e8e6e1;
+    --ink-soft:#a3a19b;
+    --line:#37383e;
+    --shadow:rgba(0,0,0,0.45);
+    --focus:#d1b06a;
+    --shu:#e0654f;
+    --shu-ink:#1a0b08;
+    --kaisen:#212226;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage{
+    max-width:680px;
+    margin:0 auto;
+    padding:28px 18px 60px;
+    position:relative;
+  }
+  .stage::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0);
+    background-size:16px 16px;
+    opacity:.22;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+    z-index:0;
+  }
+  :root:not([data-theme="light"]) .stage::before{ mix-blend-mode:screen; opacity:.10; }
+  :root[data-theme="dark"] .stage::before{ mix-blend-mode:screen; opacity:.10; }
+
+  .stage > *{ position:relative; z-index:1; }
+
+  .rod{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 auto;
+  }
+  .rod::before,.rod::after{
+    content:'';
+    flex:1;
+    height:5px;
+    border-radius:3px;
+    background:var(--ai-deep);
+  }
+  .rod .knob{
+    width:14px; height:14px; border-radius:50%;
+    background:var(--yamabuki);
+    box-shadow:0 0 0 2px var(--surface);
+    flex:none;
+  }
+
+  header.masthead{ text-align:center; padding:6px 0 22px; }
+  header.masthead .rod{ margin-bottom:16px; }
+  h1{
+    font-family:'Shippori Mincho', serif;
+    font-weight:800;
+    font-size:clamp(1.6rem, 1.1rem + 3vw, 2.3rem);
+    letter-spacing:.03em;
+    margin:0 0 8px;
+    text-wrap:balance;
+  }
+  header.masthead p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:.92rem;
+    line-height:1.75;
+  }
+
+  section{ display:block; }
+  section[hidden]{ display:none !important; }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:22px 20px;
+    box-shadow:0 3px 14px var(--shadow);
+  }
+  .card + .card{ margin-top:16px; }
+
+  .steps{
+    list-style:none;
+    margin:0 0 20px;
+    padding:0;
+    display:grid;
+    gap:8px;
+    font-size:.9rem;
+    color:var(--ink-soft);
+  }
+  .steps li{ display:flex; gap:10px; align-items:baseline; }
+  .steps .num{
+    font-family:'Shippori Mincho',serif;
+    color:var(--yamabuki-deep);
+    font-weight:700;
+    flex:none;
+    width:1.4em;
+  }
+
+  label.field-label{
+    display:block;
+    font-weight:700;
+    margin-bottom:4px;
+    font-size:.95rem;
+  }
+  .field-hint{
+    font-size:.8rem;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+
+  .unit-group{ margin-bottom:18px; }
+  .unit-group:last-child{ margin-bottom:0; }
+  .unit-group h3{
+    font-family:'Shippori Mincho',serif;
+    font-size:.95rem;
+    font-weight:700;
+    color:var(--ai);
+    margin:0 0 8px;
+    padding-bottom:6px;
+    border-bottom:1px solid var(--line);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    border:1.5px solid var(--line);
+    background:var(--bg);
+    color:var(--ink);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:.84rem;
+    line-height:1.4;
+    cursor:pointer;
+    font-family:'Zen Maru Gothic',sans-serif;
+    text-align:left;
+  }
+  .chip:hover{ border-color:var(--ai); }
+  .chip.active{ background:var(--ai); color:var(--surface); border-color:var(--ai); font-weight:700; }
+
+  .selected-unit-box{
+    margin-top:18px;
+    padding:12px 14px;
+    background:var(--surface-2);
+    border-radius:8px;
+    font-size:.88rem;
+  }
+  .selected-unit-box strong{
+    font-family:'Shippori Mincho',serif;
+    color:var(--ai);
+  }
+
+  textarea:focus-visible, button:focus-visible, .choice:focus-visible, .chip:focus-visible, input:focus-visible{
+    outline:3px solid var(--focus);
+    outline-offset:2px;
+  }
+
+  .actions{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:20px;
+  }
+  button.btn{
+    font-family:'Zen Maru Gothic',sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    padding:15px 18px;
+    border-radius:10px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  @media (prefers-reduced-motion: reduce){ button.btn{ transition:none; } }
+  button.btn:active{ transform:translateY(1px); }
+  button.btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+  .btn-primary{
+    background:var(--yamabuki);
+    color:#2a1c04;
+    box-shadow:0 3px 0 var(--yamabuki-deep);
+  }
+  :root:not([data-theme="light"]) .btn-primary{ color:#241a02; }
+  :root[data-theme="dark"] .btn-primary{ color:#241a02; }
+  .btn-primary:hover:not(:disabled){ filter:brightness(1.04); }
+  .btn-secondary{
+    background:transparent;
+    color:var(--ai);
+    border-color:var(--ai);
+  }
+  .btn-secondary:hover:not(:disabled){ background:var(--surface-2); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink-soft);
+    border:none;
+    text-decoration:underline;
+    padding:8px;
+    font-size:.9rem;
+  }
+
+  #error-banner[hidden]{ display:none !important; }
+  #error-banner{
+    background:var(--kobai-bg);
+    border:1px solid var(--kobai);
+    color:var(--kobai);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:.88rem;
+    margin-bottom:14px;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:flex-start;
+  }
+  #error-banner button{
+    background:none; border:none; color:inherit; font-weight:700; cursor:pointer; font-size:1rem; line-height:1;
+  }
+
+  .quiz-progress{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:6px;
+    font-family:'Shippori Mincho',serif;
+  }
+  .quiz-progress .count{ font-size:1.1rem; font-weight:700; font-variant-numeric:tabular-nums; }
+  .quiz-progress .score{ font-size:.85rem; color:var(--ink-soft); font-family:'Zen Maru Gothic',sans-serif; }
+  .quiz-unit{
+    font-size:.8rem;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .passage-box{
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:14px 16px;
+    margin:0 0 18px;
+  }
+  .passage-box .label{
+    font-weight:700;
+    color:var(--ai);
+    display:block;
+    margin-bottom:6px;
+    font-size:.78rem;
+    letter-spacing:.04em;
+  }
+  .passage-box p{
+    font-family:'Shippori Mincho',serif;
+    font-size:.98rem;
+    line-height:1.9;
+    margin:0;
+    white-space:pre-wrap;
+  }
+  .dots{ display:flex; gap:5px; margin-bottom:18px; flex-wrap:wrap; }
+  .dots span{ width:9px; height:9px; border-radius:50%; background:var(--line); }
+  .dots span.done-correct{ background:var(--wakatake); }
+  .dots span.done-wrong{ background:var(--kobai); }
+  .dots span.current{ background:var(--yamabuki); }
+
+  .question-text{
+    font-family:'Shippori Mincho',serif;
+    font-size:clamp(1.05rem, .9rem + 1vw, 1.3rem);
+    line-height:1.85;
+    margin:0 0 20px;
+    text-wrap:balance;
+  }
+
+  .choices{ display:grid; gap:10px; }
+  .choice{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-align:left;
+    width:100%;
+    background:var(--bg);
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    font-family:'Zen Maru Gothic',sans-serif;
+    font-size:1rem;
+    line-height:1.6;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .choice:hover:not(:disabled){ border-color:var(--ai); }
+  .choice .badge{
+    flex:none;
+    width:28px; height:28px;
+    border-radius:50%;
+    background:var(--surface-2);
+    color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:.85rem;
+    font-family:'Shippori Mincho',serif;
+  }
+  .choice:disabled{ cursor:default; }
+  .choice.correct{ background:var(--wakatake-bg); border-color:var(--wakatake); }
+  .choice.correct .badge{ background:var(--wakatake); color:#fff; }
+  .choice.incorrect{ background:var(--kobai-bg); border-color:var(--kobai); }
+  .choice.incorrect .badge{ background:var(--kobai); color:#fff; }
+
+  .feedback{
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+  }
+  .feedback .verdict{
+    font-family:'Shippori Mincho',serif;
+    font-weight:800;
+    font-size:1.15rem;
+    margin:0 0 10px;
+  }
+  .feedback .verdict.correct{ color:var(--wakatake); }
+  .feedback .verdict.incorrect{ color:var(--kobai); }
+  .feedback .explanation{ font-size:.95rem; line-height:1.8; margin:0 0 12px; }
+  .feedback .translation{
+    background:var(--surface-2);
+    border-radius:8px;
+    padding:12px 14px;
+    font-size:.9rem;
+    line-height:1.8;
+  }
+  .feedback .translation .label{
+    font-weight:700;
+    color:var(--ai);
+    display:block;
+    margin-bottom:4px;
+    font-size:.78rem;
+    letter-spacing:.04em;
+  }
+
+  .result-head{ text-align:center; padding:8px 0 22px; }
+  .stamp{
+    width:118px; height:118px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    border:3px solid var(--kobai);
+    box-shadow:inset 0 0 0 3px var(--surface), 0 3px 10px var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-5deg);
+    color:var(--kobai);
+    font-family:'Shippori Mincho',serif;
+  }
+  .stamp .frac{ font-size:1.7rem; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+  .stamp .of{ font-size:.7rem; margin-top:2px; }
+  .result-message{ font-size:.98rem; line-height:1.8; color:var(--ink-soft); max-width:32em; margin:0 auto; }
+
+  .guide-content{
+    font-size:.98rem;
+    line-height:1.95;
+  }
+  .guide-content h1,.guide-content h2,.guide-content h3{
+    font-family:'Shippori Mincho',serif;
+    margin:1.2em 0 .5em;
+    line-height:1.5;
+  }
+  .guide-content h1{ font-size:1.25rem; }
+  .guide-content h2{ font-size:1.12rem; }
+  .guide-content h3{ font-size:1.02rem; }
+  .guide-content p{ margin:0 0 .9em; }
+  .guide-content ul,.guide-content ol{ margin:0 0 1em; padding-left:1.4em; }
+  .guide-content li{ margin-bottom:.4em; }
+  .guide-content strong{ color:var(--ai); }
+  .guide-content code{ background:var(--surface-2); padding:.1em .3em; border-radius:4px; }
+  .thinking{ color:var(--ink-soft); }
+
+  footer{
+    text-align:center;
+    font-size:.75rem;
+    color:var(--ink-soft);
+    margin-top:34px;
+    line-height:1.7;
+  }
+
+
+/* ==== 記録機能 追加分 ==== */
+.sub-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; margin-bottom:22px; }
+.stat-tile{ border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--bg); }
+.stat-tile .k{ display:block; font-size:.74rem; color:var(--ink-soft); letter-spacing:.06em; }
+.stat-tile .v{ display:block; font-size:1.5rem; font-weight:700; color:var(--ai); font-variant-numeric:tabular-nums; margin-top:2px; }
+.stat-tile .v small{ font-size:.8rem; font-weight:400; color:var(--ink-soft); margin-left:2px; }
+.stats-empty{ color:var(--ink-soft); padding:18px 0; }
+.stat-table{ width:100%; border-collapse:collapse; font-size:.9rem; }
+.stat-table th{ text-align:left; font-size:.72rem; letter-spacing:.08em; color:var(--ink-soft); border-bottom:1px solid var(--line); padding:6px 8px; font-weight:700; }
+.stat-table td{ border-bottom:1px solid var(--line); padding:8px; vertical-align:middle; }
+.stat-table td.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rate-bar{ display:block; position:relative; height:8px; border-radius:4px; background:var(--line); min-width:70px; }
+.rate-bar i{ position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--wakatake); }
+.rate-bar i.low{ background:var(--kobai); }
+.rate-bar i.mid{ background:var(--yamabuki); }
+.cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; max-width:330px; }
+.cal span{ aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:.74rem;
+  border-radius:6px; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
+.cal span.head{ color:var(--ink-soft); font-size:.68rem; aspect-ratio:auto; padding-bottom:2px; }
+.cal span.on{ background:var(--wakatake); color:#fff; font-weight:700; }
+.cal span.today{ outline:2px solid var(--yamabuki); outline-offset:-2px; }
+.stats-section-title{ font-size:.95rem; font-weight:700; margin:26px 0 10px; color:var(--ai); }
+.wrongbox-line{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:6px; }
+.privacy-note{ font-size:.875rem; color:var(--ink-soft); margin-top:26px; line-height:1.7; }
+
+/* ==== 狭い画面（スマホ）の調整 ==== */
+@media (max-width:400px){
+  h1{ font-size:1.5rem; letter-spacing:.01em; }
+  .stage{ padding:20px 14px 48px; }
+  .card{ padding:18px 15px; }
+  .chip{ font-size:.82rem; padding:8px 12px; }
+  .stat-grid{ grid-template-columns:repeat(2,1fr); }
+}
+#btn-next-question{ scroll-margin-bottom:24px; }
+
+/* ==== 道場の切り替え ==== */
+nav.sister{ display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0 0 18px; }
+nav.sister a{ font-size:.82rem; padding:6px 14px; border-radius:999px; border:1px solid var(--line);
+  color:var(--ink-soft); text-decoration:none; background:var(--surface); }
+nav.sister a:hover{ border-color:var(--ai); color:var(--ai); }
+nav.sister a[aria-current]{ background:var(--ai); border-color:var(--ai); color:var(--surface); font-weight:700; }
+
+/* ==== 漢文道場の装い: 墨と朱印、漢籍の界線 ==== */
+.stage::before,
+:root:not([data-theme="light"]) .stage::before,
+:root[data-theme="dark"] .stage::before{
+  background-image:linear-gradient(90deg, var(--kaisen) 1px, transparent 1px);
+  background-size:34px 100%;
+  opacity:1; mix-blend-mode:normal;
+}
+.rod{ gap:10px; }
+.rod::before,.rod::after{
+  height:7px; border-radius:0; background:transparent;
+  border-top:3px solid var(--ai); border-bottom:1px solid var(--ai);
+}
+.rod .knob{
+  width:13px; height:13px; border-radius:2px;
+  background:var(--shu); box-shadow:inset 0 0 0 2px var(--shu), inset 0 0 0 3px var(--shu-ink);
+}
+.rod .knob + .knob{ display:none; }
+header.masthead h1{ font-family:'Yuji Syuku','Shippori Mincho',serif; font-weight:400; letter-spacing:.08em; }
+.card{ border-radius:3px; }
+.chip, .choice, button.btn{ border-radius:4px; }
+.choice .badge{ border-radius:3px; }
+.btn-primary,
+:root:not([data-theme="light"]) .btn-primary,
+:root[data-theme="dark"] .btn-primary{
+  background:var(--ai); color:var(--surface); box-shadow:0 3px 0 var(--ai-deep);
+}
+.dots span.current{ background:var(--shu); }
+.stamp{
+  border-radius:6px; transform:rotate(-3deg);
+  background:var(--shu); color:var(--shu-ink); border:none;
+  box-shadow:inset 0 0 0 4px var(--shu), inset 0 0 0 6px var(--shu-ink), 0 3px 10px var(--shadow);
+}
+.unit-group h3{ border-bottom-style:double; border-bottom-width:3px; }
+.cal span.today{ outline-color:var(--shu); }
+
+
+/* ==== 単語道場・常識道場 追加分 ==== */
+nav.sister{ display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:0 0 18px; }
+nav.sister a{ font-size:.82rem; padding:6px 14px; border-radius:999px; border:1px solid var(--line);
+  color:var(--ink-soft); text-decoration:none; background:var(--surface); }
+nav.sister a:hover{ border-color:var(--ai); color:var(--ai); }
+nav.sister a[aria-current]{ background:var(--ai); border-color:var(--ai); color:var(--surface); font-weight:700; }
+.q-prompt{ font-size:.84rem; color:var(--ink-soft); margin:0 0 8px; }
+.question-text .bosen, .translation .bosen{ text-decoration:underline; text-decoration-thickness:2px;
+  text-underline-offset:.3em; text-decoration-color:var(--yamabuki); font-weight:700; }
+.question-text.big{ font-size:clamp(1.6rem, 1.2rem + 2vw, 2.1rem); text-align:center; letter-spacing:.08em; }
+.q-source{ font-size:.8rem; color:var(--ink-soft); text-align:right; margin:-12px 0 18px; }
+.feedback .word-head{ font-family:'Shippori Mincho',serif; font-weight:700; color:var(--ai); margin:0 0 6px; }
+.feedback .explanation{ white-space:pre-line; }
+.feedback .meta-note{ font-size:.76rem; color:var(--ink-soft); margin:10px 0 0; }
+.range-box{ margin-top:18px; padding-top:16px; border-top:1px dashed var(--line); }
+.range-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.range-row input{ width:5.2em; font:inherit; font-size:1rem; padding:8px 10px; border-radius:8px;
+  border:1.5px solid var(--line); background:var(--bg); color:var(--ink); font-variant-numeric:tabular-nums; }
+.range-row .chip{ margin-left:4px; }
+.word-table{ width:100%; border-collapse:collapse; font-size:.9rem; line-height:1.6; }
+.word-table th{ text-align:left; font-size:.72rem; color:var(--ink-soft); border-bottom:1px solid var(--line); padding:6px; }
+.word-table td{ border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+.word-table td.no{ color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.word-table td.w{ font-family:'Shippori Mincho',serif; font-weight:700; width:8.5em; }
+.word-table td.w small{ display:block; font-weight:500; color:var(--ink-soft); font-size:.74rem; line-height:1.5; }
+.guide-content table{ border-collapse:collapse; font-size:.9rem; margin:0 0 1em; line-height:1.55; }
+.guide-content th, .guide-content td{ border:1px solid var(--line); padding:6px 8px; }
+.guide-content th{ background:var(--surface-2); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style id="moji-okisa">
+/* スマホでも読める大きさ（14px以上）と、押しやすい高さ（44px以上） */
+nav.sister a, .chip{ font-size:.875rem; min-height:44px; display:inline-flex; align-items:center; }
+.quiz-progress .score, .quiz-unit, .passage-box .label, .choice .badge, .stamp .of, footer,
+.stat-tile .k, .stat-tile .v small, .stat-table th, .cal span, .cal span.head,
+.q-prompt, .q-source, .feedback .meta-note, .word-table th, .word-table td.w small{ font-size:.875rem; }
+.modern-translation .label, .feedback .label{ font-size:.875rem; }
+footer a{ display:inline-block; padding:11px 0; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <header class="masthead">
+    <div class="rod"><span class="knob"></span><span class="knob"></span></div>
+    <h1>漢文実力道場</h1>
+    <p>句形のほかに入試で問われる、重要語の読みと意味・返り点と書き下し・漢詩の決まり・故事成語・思想と文学史を単元ごとに10問ずつ確かめます。アカウント登録は不要です。</p>
+    <div class="rod" style="margin-top:16px"><span class="knob"></span><span class="knob"></span></div>
+  </header>
+
+  <nav class="sister" aria-label="道場の切り替え"><a href="https://upopotennis-gif.github.io/kokugo-dojo/">国語道場トップ</a><a href="./">漢文辞典</a><a href="kukei.html">句形道場</a><a href="jitsuryoku.html" aria-current="page">実力道場</a><a href="haikei.html">背景知識</a></nav>
+
+  <div id="error-banner" hidden>
+    <span id="error-text"></span>
+    <button type="button" id="error-close" aria-label="閉じる">×</button>
+  </div>
+
+  <main id="app">
+
+    <section id="view-setup">
+      <div class="card">
+        <ol class="steps">
+          <li><span class="num">一</span>単元を選ぶ（先に「学習ガイド」で要点を読むのがおすすめ）</li>
+          <li><span class="num">二</span>「クイズを始める」を押して4択に挑戦</li>
+        </ol>
+
+        <div id="unit-groups"></div>
+
+        
+
+        <div class="selected-unit-box" id="selected-unit-box" hidden>
+          選択中: <strong id="selected-unit-label"></strong>
+          <span id="selected-unit-count" style="color:var(--ink-soft)"></span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-make-quiz" disabled>クイズを始める</button>
+          <button type="button" class="btn btn-secondary" id="btn-view-guide" disabled>学習ガイドを見る</button>
+        </div>
+
+        <div class="sub-actions">
+          <button type="button" class="btn btn-secondary" id="btn-wrongbox">苦手ボックスから10問</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats">これまでの記録</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" hidden>
+      <div class="card">
+        <div class="quiz-progress">
+          <span class="count" id="quiz-count">問 1 / 10</span>
+          <span class="score" id="quiz-score">正解 0</span>
+        </div>
+        <p class="quiz-unit" id="quiz-unit"></p>
+        <div class="dots" id="quiz-dots"></div>
+        <p class="q-prompt" id="quiz-prompt" hidden></p>
+        <p class="question-text" id="quiz-question"></p>
+        <p class="q-source" id="quiz-source" hidden></p>
+        <div class="choices" id="quiz-choices"></div>
+
+        <div class="feedback" id="quiz-feedback" hidden>
+          <p class="verdict" id="feedback-verdict"></p>
+          <p class="word-head" id="feedback-head" hidden></p>
+          <p class="explanation" id="feedback-explanation"></p>
+          <div class="translation" id="feedback-translation" hidden>
+            <span class="label">現代語訳</span>
+            <span id="feedback-translation-text"></span>
+          </div>
+          <p class="meta-note" id="feedback-meta" hidden></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-next-question" hidden>次の問題へ</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-result" hidden>
+      <div class="card">
+        <div class="result-head">
+          <div class="stamp"><span class="frac" id="result-frac">0/10</span><span class="of">正解</span></div>
+          <p class="result-message" id="result-message"></p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-wrong-only" hidden>間違えた問題だけもう一度</button>
+          <button type="button" class="btn btn-secondary" id="btn-retry-quiz">同じ問題にもう一度挑戦</button>
+          <button type="button" class="btn btn-secondary" id="btn-new-quiz">違う10問に挑戦する</button>
+          <button type="button" class="btn btn-secondary" id="btn-guide-from-result">学習ガイドを見る</button>
+          <button type="button" class="btn btn-ghost" id="btn-change-unit">別の単元を選ぶ</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats-from-result">記録を見る</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-stats" hidden>
+      <div class="card">
+        <h2 class="card-title">これまでの記録</h2>
+        <div id="stats-body"></div>
+        <p class="privacy-note">
+          記録はこの端末のブラウザの中だけに保存されます。先生には、利用のようす（開いた回数、解いた数と正解数）だけが、名前の分からない形で届きます。答えの中身は送りません。
+          ブラウザの履歴やサイトデータを消すと記録も消えます。
+        </p>
+        <div class="actions" style="margin-top:18px">
+          <button type="button" class="btn btn-secondary" id="btn-stats-back">単元選択に戻る</button>
+          <button type="button" class="btn btn-ghost" id="btn-stats-reset">記録を消す</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-guide" hidden>
+      <div class="card">
+        <div class="guide-content" id="guide-content"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btn-guide-quiz">この範囲でクイズを始める</button>
+          <button type="button" class="btn btn-secondary" id="btn-guide-back">単元選択に戻る</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>漢文実力道場 — 説明文・問題・解説はすべて独自に作成しています。<br>例文は『論語』『孟子』『史記』など、著作権の切れた古典から引いています。「作例」とあるものは自作の文です。</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var CONFIG = {"storeKey":"kanbunJitsuryoku.v1","unitWord":"単元","lowScoreMessage":"まずは学習ガイドで要点を確認してから、もう一度挑戦してみましょう。","maxNo":0};
+  var UNITS = [{"chapter":"重要語","items":[{"id":"goku-fukushi","label":"重要語① 副詞・接続の字","hint":"「すなはち」五字の使い分け、つひに・また・まさに、蓋・固・忽・嘗など副詞の読みと意味、是以・然後などつなぐ語"},{"id":"goku-tagi","label":"重要語② 多義の字","hint":"与・為・自・如・若・見・已・故・悪・過・遺・謝・辞など。例文の中でどの読み・意味かを位置と文脈で決める"},{"id":"goku-yomi","label":"重要語③ 読みと意味が問われる語","hint":"所以・以為・所謂・何為・幾何など二字の語の読みと、人間・故人・百姓・城など現代語と意味がずれる語"}]},{"chapter":"訓読","items":[{"id":"kaeriten","label":"返り点を付ける","hint":"書き下し文に合う返り点の付け方を選ぶ。レ点・一二点・上下点・一レ点・ハイフン"},{"id":"kakikudashi","label":"書き下し文にする","hint":"ひらがなに直す字、書かない置き字、再読文字、読む順を確かめて書き下す"}]},{"chapter":"漢詩","items":[{"id":"kanshi","label":"漢詩の決まり","hint":"詩形・押韻・対句・律詩の聯・起承転結・句の切れ方・詩人と時代"}]},{"chapter":"背景","items":[{"id":"koji","label":"故事成語","hint":"意味・もとの話・出典・場面に合う成語。似た成語の取り違えを見分ける"},{"id":"shiso-bungaku","label":"思想・文学史","hint":"諸子百家の主張とキーワード、書物と著者、時代の順、読むときに効く考え方"}]}];
+  var POOL = [{"g":"goku-fukushi","q":"「水至清《則》無魚」の傍線部の働きとして最も適当なものはどれか。","c":["「〜すれば、その場合は」と条件を受ける","「〜すると、すぐに」と時間の近さを表す","「そこではじめて」と間をおいて続ける","「〜するたびに、いつも」とくり返しを表す"],"a":0,"e":"「水至りて清ければ則ち魚無し」。「則」は上を「〜ば」と受けて、その条件のもとでの結果を述べる（レバ則）。「すぐに」は即・便、「そこではじめて」は乃、「そのたびに」は輒の働きである。（漢書・東方朔伝）"},{"g":"goku-fukushi","q":"「噲《即》帯剣擁盾入軍門」（噲＝樊噲。主君が危ないと聞いた場面）の傍線部の意味として最も適当なものはどれか。","c":["そこでやっと","すぐさま","そのたびに","それならば"],"a":1,"e":"「噲即ち剣を帯び盾を擁して軍門に入る」。動作の上の「即」は、間をおかず「すぐに」。主君の危機を聞いてただちに動いた。「そこでやっと」は乃、「そのたびに」は輒、「それならば」は則に当たる意味である。（史記・項羽本紀）"},{"g":"goku-fukushi","q":"「梁父《即》楚将項燕」（梁＝項梁）の現代語訳として最も適当なものはどれか。","c":["項梁の父は、すぐさま楚の将軍の項燕となった","項梁の父は、そこでやっと楚の将軍の項燕に会った","項梁の父は、ほかでもなく楚の将軍の項燕である","項梁の父であれば、きっと楚の将軍の項燕である"],"a":2,"e":"「梁の父は即ち楚の将項燕なり」。名詞と名詞の間の「即」は、二つが同じものだと示し、「とりもなおさず〜である」。「すぐさま」は動作の上に付く場合の意味。「そこでやっと」は乃、「〜であれば」は則に取った誤り。（史記・項羽本紀）"},{"g":"goku-fukushi","q":"「度我至軍中、公《乃》入」（度＝見はからう。公＝あなた）の傍線部の意味として最も適当なものはどれか。","c":["すぐさま","そのたびに","意外なことに","そこではじめて"],"a":3,"e":"「我の軍中に至るを度り、公乃ち入れ」。私が自軍に着いたころを見はからい、それから入れ、という指示。「乃」は前の事を受け、間をおいて「そこで・そこではじめて」と続ける。「すぐさま」は即・便の意味で、ここでは反対になる。（史記・項羽本紀）"},{"g":"goku-fukushi","q":"「《乃》不知有漢、無論魏晋」（外の世界と行き来のない村の人々について）の現代語訳として最も適当なものはどれか。","c":["すぐに漢があったことを忘れ、魏や晋はいうまでもない","そこで漢があったことを知らせず、魏や晋も論じなかった","なんと漢があったことを知らず、魏や晋はいうまでもない","もし漢があったことを知らなければ、魏や晋は論じられない"],"a":2,"e":"「乃ち漢有るを知らず、魏・晋に論無し」。村人が外の世を知らないことへの驚きを表し、「乃」は「なんと・意外にも」。「無論」は「いうまでもない」。「もし〜ば」は則に取った誤りで、「知らせず」は使役の字がない。（陶淵明「桃花源記」）"},{"g":"goku-fukushi","q":"「客至、《輒》置酒」（作例）の現代語訳として最も適当なものはどれか。","c":["客が来れば、そのたびに酒を出す","客が来ると、そこでやっと酒を出す","客が来ても、すぐには酒を出さない","客が来れば、ほとんど酒を出す"],"a":0,"e":"「客至れば、輒ち酒を置く」。「輒」は「〜するたびにいつも」と、同じことがくり返されるさまを表す。「そこでやっと」は乃。「すぐには〜ない」は原文にない打消を加えている。「ほとんど」は殆の意味である。（作例）"},{"g":"goku-fukushi","q":"次のうち、「すなはち」と読まない字はどれか。","c":["便","輒","乃","遂"],"a":3,"e":"「遂」は「つひに」と読み、「そのまま・こうして」の意味。「便」は「すぐに・そのまま」、「輒」は「そのたびに」、「乃」は「そこで・やっと・なんと」で、どれも「すなはち」と読む。則・即を加えた五字をまとめて覚える。"},{"g":"goku-fukushi","q":"「《既》来之、則安之」（之＝遠方の人々）の傍線部の読みとして正しいものはどれか。","c":["つひに","すでに","かつて","まさに"],"a":1,"e":"「既に之を来せば、則ち之を安んず」（来させたからには、落ち着いて暮らせるようにする）。「既」は「すでに」と読み、事が済んでいることを表す。「つひに」は遂・卒・終、「かつて」は嘗・曾、「まさに」は方・正などの読み。（論語・季氏）"},{"g":"goku-fukushi","q":"「視吾舌、《尚》在不」（ひどく打たれて帰った張儀が妻に言う。不＝否）の傍線部の意味として最も適当なものはどれか。","c":["今となってはもう","もう一度ふたたび","それに加えてまた","依然としてまだ"],"a":3,"e":"「吾が舌を視よ、尚ほ在りや不や」。弁舌で身を立てる張儀が、舌はまだあるかと尋ねた言葉。「尚」は「なほ」と読み、前の状態が続いていることを表す。「もう」は已・既、「ふたたび」は復、「加えて」は且・又の意味である。（史記・張儀列伝）"},{"g":"goku-fukushi","q":"「《蓋》有之矣、我未之見也」の傍線部の読みと意味の組み合わせとして正しいものはどれか。","c":["けだし／言うまでもなく","なんぞ／どうして〜しないのか","けだし／思うに〜だろう","なんぞ／思うに〜だろう"],"a":2,"e":"「蓋し之有らん、我未だ之を見ざるなり」。「蓋」は文頭で「けだし」と読み、確かではないが「思うに〜だろう」と推し量って述べる。「言うまでもなく」は固（もとより）の意味。「なんぞ」は形の似た再読文字「盍」の読みである。（論語・里仁）"},{"g":"goku-fukushi","q":"「臣《固》知王之不忍也」の傍線部の読みとして正しいものはどれか。","c":["かたく","もとより","ことさらに","ことごとく"],"a":1,"e":"「臣固より王の忍びざるを知るなり」。「固」は副詞では「もとより」と読み、「もともと・言うまでもなく」の意味。「かたく」は形容詞「固し」に取った誤り。「ことさらに（わざと）」は故、「ことごとく（すべて）」は尽・悉の読みである。（孟子・梁恵王上）"},{"g":"goku-fukushi","q":"「《遂》去、不復与言」（漁父が歌を歌い終えたあとの場面）の傍線部の意味として最も適当なものはどれか。","c":["そのまま","やっとのことで","もう一度","しばらくして"],"a":0,"e":"「遂に去りて、復た与に言はず」。漁父は歌い、そのまま立ち去った。「遂」は「つひに」と読むが、前の事から次へそのまま進む「こうして・そのまま」が基本の意味。「やっとのことで」と苦労の末に取るのは、現代語の「ついに」に引かれた誤り。（楚辞・漁父）"},{"g":"goku-fukushi","q":"「《卒》相与驩、為刎頸之交」（対立していた二人の結末。驩＝歓ぶ）の傍線部の読みとして正しいものはどれか。","c":["にはかに","つひに","をへて","しゆつして"],"a":1,"e":"「卒に相与に驩びて、刎頸の交はりを為す」。対立していた廉頗と藺相如が、最後には親友になった。「卒」は「つひに（結局・最後には）」。「にはかに」も卒の読みだが「突然」の意味で、いきさつの結末を言うここには合わない。「をふ」「卒す」は動詞。（史記・廉頗藺相如列伝）"},{"g":"goku-fukushi","q":"「王《亦》曰仁義而已矣」の現代語訳として最も適当なものはどれか。","c":["王はもう一度、仁義を口になさるだけでよい","王はその上に、仁義を口になさるだけでよい","王はそれでもまだ、仁義を口になさるだけである","王もまた、仁義を口になさるだけでよい"],"a":3,"e":"「王も亦た仁義を曰はんのみ」。「亦」は「〜もまた（同じように）」で、上の語に「も」を送る。「もう一度」は復、「その上に」は又、「それでもまだ」は猶・尚の意味。同じ「また」と読む字でも、表す中身が違う。この「亦」を、語調を強める字と見る説もある。（孟子・梁恵王上）"},{"g":"goku-fukushi","q":"「仁《且》智、夫子既聖矣」の傍線部の読みとして正しいものはどれか。","c":["かつ","まさに","しばらく","すら"],"a":0,"e":"「仁にして且つ智なり、夫子既に聖なり」。「仁」と「智」を並べ、「その上」と重ねるので「かつ」。再読の「まさに〜んとす」は下の動詞から返って読む場合。「しばらく」「すら」も且の読みだが、二つの徳を並べるここには合わない。（孟子・公孫丑上）"},{"g":"goku-fukushi","q":"「余聞而《愈》悲」の傍線部の読みとして正しいものはどれか。","c":["いえて","まさりて","いよいよ","やうやく"],"a":2,"e":"「余聞きて愈悲しむ」。「愈」は副詞では「いよいよ」と読み、「ますます」。話を聞いて悲しみがいっそう深まった。「いゆ（病気が治る）」「まさる（すぐれる）」は動詞としての読みで、下に「悲」が続くここには合わない。「やうやく」は漸・稍。（柳宗元「捕蛇者説」）"},{"g":"goku-fukushi","q":"「臣多多而《益》善耳」（率いる兵の数を問われた韓信の答え）の傍線部の読みとして正しいものはどれか。","c":["ますます","はなはだ","すこぶる","ほとんど"],"a":0,"e":"「臣は多多にして益善きのみ」。兵は多ければ多いほどよい、の意味で、「多多益善」の出どころ。「益」は「ますます」と読み、程度が増していくことを表す。「はなはだ」は甚、「すこぶる」は頗、「ほとんど」は殆の読みである。（史記・淮陰侯列伝）"},{"g":"goku-fukushi","q":"「知彼知己者、百戦不《殆》」の傍線部の意味として最も適当なものはどれか。","c":["ほとんどない","危うくなる","なまける","はじまる"],"a":1,"e":"「彼を知り己を知る者は、百戦して殆ふからず」。ここの「殆」は「あやふし」と読み、危険である意味。副詞の「ほとんど」は下に述語が続く場合の読みで、文末で述語になるここには当たらない。「怠」「始」は形の似た別の字である。（孫子・謀攻）"},{"g":"goku-fukushi","q":"「《忽》逢桃花林」の傍線部の読みとして正しいものはどれか。","c":["しばらく","やうやく","たちまち","おもむろに"],"a":2,"e":"「忽ち桃花の林に逢ふ」。「忽」は「たちまち」と読み、「突然・思いがけず」。漁師が川をさかのぼるうち、急に桃の林に出会った。「しばらく」は暫・少、「やうやく（しだいに）」は漸・稍、「おもむろに（ゆっくり）」は徐の読みで、速さが違う。（陶淵明「桃花源記」）"},{"g":"goku-fukushi","q":"「《暫》伴月将影」（将＝「と」。一人で酒を飲む作者）の傍線部の意味として最も適当なものはどれか。","c":["久しぶりに","しだいに","だしぬけに","しばらくの間"],"a":3,"e":"「暫く月と影とを伴ふ」。「暫」は「しばらく」と読み、「少しの間・ひとまず」。一人で飲む作者が、月と自分の影をひととき仲間にする。「久しぶりに」は現代語の「しばらくぶり」に引かれた誤り。「しだいに」は漸、「だしぬけに」は忽の意味。（李白「月下独酌」）"},{"g":"goku-fukushi","q":"「吾《嘗》終日不食、終夜不寝、以思」の傍線部の読みとして正しいものはどれか。","c":["こころみに","つねに","かつて","なめて"],"a":2,"e":"「吾嘗て終日食らはず、終夜寝ねず、以て思ふ」。「嘗」は「かつて」と読み、「以前に〜したことがある」と経験を表す。「こころみに」「なむ」も嘗の読みだが、孔子が昔の経験を語るここには合わない。「つねに」は形の似た「常」の読み。（論語・衛霊公）"},{"g":"goku-fukushi","q":"「蚌《方》出曝」（蚌＝どぶ貝。曝＝日に当たる）の現代語訳として最も適当なものはどれか。","c":["どぶ貝がちょうど出て日に当たっていた","どぶ貝が今にも出て日に当たろうとした","どぶ貝は当然出て日に当たるべきだった","どぶ貝はきっと出て日に当たるだろう"],"a":0,"e":"「蚌方に出でて曝す」。「方」は「まさに」と読むが再読文字ではなく、「ちょうど今〜している」ことを表す。「今にも〜しようとする」は将・且、「当然〜べきだ」は当、「きっと〜だろう」は応。同じ「まさに」を字で見分ける。（戦国策・燕策）"},{"g":"goku-fukushi","q":"「《適》有客至」（作例）の傍線部の読みとして正しいものはどれか。","c":["ゆきて","かなひて","すなはち","たまたま"],"a":3,"e":"「適客の至る有り」。文頭にあって下の「有」に掛かる副詞なので「たまたま」と読み、「ちょうどそのとき」の意味。「ゆく」「かなふ」は適が動詞のときの読みで、下に行き先や合う相手が続く。「すなはち」は則・即・乃などの読み。（作例）"},{"g":"goku-fukushi","q":"「《咸》来問訊」（よその人が来たと聞いた村人たちの様子）の傍線部の読みとして正しいものはどれか。","c":["ともに","みな","あひ","すなはち"],"a":1,"e":"「咸来りて問訊す」。「咸」は「みな」と読み、「全員そろって」。村じゅうの人がやって来て、あれこれ尋ねた。「ともに（一緒に）」は倶・共、「あひ（互いに）」は相の読み。「感」「威」と形が似ているので注意する。（陶淵明「桃花源記」）"},{"g":"goku-fukushi","q":"「児童《相》見不《相》識」（久しぶりに故郷へ帰った作者の詩）の現代語訳として最も適当なものはどれか。","c":["子どもたちは互いに顔を見て、互いに知らないと言う","子どもたちは私を見たが、私は子どもたちを知らない","子どもたちは助け合って見るが、だれだか分からない","子どもたちは私を見ても、私がだれだか分からない"],"a":3,"e":"「児童相見て相識らず」。「相」は「互いに」のほか、動作に相手があることを示すだけの場合がある。ここは子どもが作者を見て、作者を知らないという一方向の動作。「互いに」と訳すと子どもどうしの話になり、「私は〜知らない」は主語が変わっている。（賀知章「回郷偶書」）"},{"g":"goku-fukushi","q":"「《私》見張良」（項伯が夜、敵の陣にいる友人を訪ねる場面）の傍線部の読みとして正しいものはどれか。","c":["わたくしに","みづから","ひそかに","ひとり"],"a":2,"e":"「私かに張良を見る」。「私」は副詞で「ひそかに」と読み、「人に知られないようにこっそり」。項伯は夜、敵陣にいる友人をこっそり訪ねた。「みづから」は自・親、「ひとり」は独の読み。「わたくしに」は現代語の一人称に引かれた誤り。（史記・項羽本紀）"},{"g":"goku-fukushi","q":"「歳寒、《然後》知松柏之後彫也」の傍線部の読みとして正しいものはどれか。","c":["しからばすなはち","しかるのちに","しかりといへども","しからずんば"],"a":1,"e":"「歳寒くして、然る後に松柏の彫むに後るるを知るなり」。「然後」は「しかるのちに」と読み、「そうなってはじめて」。「しからばすなはち（それならば）」は然則、「しかりといへども（そうではあるが）」は雖然、「しからずんば（そうでなければ）」は不然。（論語・子罕）"},{"g":"goku-fukushi","q":"「《不然》、籍何以至此」（籍＝項羽の名。あなたの部下が告げ口したからだ、と言ったあとの言葉）の現代語訳として最も適当なものはどれか。","c":["そうでなければ、私がどうしてこんなことをしようか","そうであるから、私がどうしてこんなことをしようか","そうではあるが、私がどうしてこんなことをしようか","それならば、私がどうしてこんなことをしようか"],"a":0,"e":"「然らずんば、籍何を以て此に至らん」。「不然」は「しからずんば」と読み、「そうでなければ」と前の内容を打ち消して仮定する。「そうであるから」は順接、「そうではあるが」は雖然、「それならば」は然則に当たる。（史記・項羽本紀）"},{"g":"goku-fukushi","q":"「敏而好学、不恥下問、《是以》謂之文也」の傍線部の読みとして正しいものはどれか。","c":["これをもつて","ここをもつて","ここにおいて","これがために"],"a":1,"e":"「是を以て之を文と謂ふなり」。「是以」は「ここをもつて」と読み、「だから」と前の内容を理由として受ける。字の順が逆の「以是」は「これをもつて（これによって・これを使って）」。「ここにおいて（そこで）」は於是の読みである。（論語・公冶長）"},{"g":"goku-fukushi","q":"「《於是》張良至軍門、見樊噲」の傍線部の意味として最も適当なものはどれか。","c":["だから","それならば","それなのに","そこで"],"a":3,"e":"「是に於いて張良軍門に至り、樊噲を見る」。「於是」は「ここにおいて」と読み、「そこで・そのとき」と場面を次へ進める。理由を受ける「だから」は是以、「それならば」は然則の意味。逆接の「それなのに」の意味はない。（史記・項羽本紀）"},{"g":"goku-tagi","q":"「豎子不足《与》謀」（豎子＝小僧、青二才）の傍線部の読みとして正しいものはどれか。","c":["ともに","あたふ","くみす","あづかる"],"a":0,"e":"「豎子与に謀るに足らず」。下に動詞「謀」が続き、「（この小僧とは）一緒に」事をはかる意味なので「ともに」。相手が省かれた形。「あたふ（与える）」「くみす（味方する）」「あづかる（関わる）」は、与そのものが述語になる場合の読み。（史記・項羽本紀）"},{"g":"goku-tagi","q":"「管仲非仁者《与》」の傍線部の読みとして正しいものはどれか。","c":["と","ともに","あたふ","か"],"a":3,"e":"「管仲は仁者に非ざるか」。文末の「与」は疑問を表し、「か・や」と読む（歟と同じ）。「と」は名詞と名詞の間、「ともに」は動詞の上、「あたふ」は下に渡す物や相手が続く場合の読み。文末にあるかどうかで決まる。（論語・憲問）"},{"g":"goku-tagi","q":"「吾《与》点也」（点＝弟子の曽点。その抱負を聞いた孔子の言葉）の傍線部の意味として最も適当なものはどれか。","c":["物を与える","賛成する","一緒に行く","関わりをもつ"],"a":1,"e":"「吾は点に与せん」。孔子が曽点の抱負に同意した言葉で、「与」は「くみす」と読み、「賛成する・味方する」。「与える」なら下に渡す物が要る。「一緒に」は副詞「ともに」、「関わりをもつ」は「あづかる」と読む場合の意味である。（論語・先進）"},{"g":"goku-tagi","q":"「君子有三楽、而王天下不《与》存焉」の傍線部の読みとして正しいものはどれか。","c":["あたへ","くみし","ゆるし","あづかり"],"a":3,"e":"「君子に三楽有り、而して天下に王たるは与り存せず」。天下の王となることは、三つの楽しみの中に入っていない。「与」は「あづかる」と読み、「関わる・含まれる」。「あたふ」「くみす」「ゆるす」も与の読みだが、「存せず」に続かない。（孟子・尽心上）"},{"g":"goku-tagi","q":"「爾《為》爾、我《為》我」（爾＝おまえ）の傍線部の読みとして正しいものはどれか。","c":["なす","ために","たり","らる"],"a":2,"e":"「爾は爾たり、我は我たり」。「AはBである」と言う「為」は「たり」と読む断定。「なす（する・作る）」では意味が通らない。「ために」は下の名詞から返って動詞に掛かる場合、「る・らる」は動詞の上で受身を表す場合の読みである。（孟子・公孫丑上）"},{"g":"goku-tagi","q":"「《為》人謀而不忠乎」の傍線部の読みとして正しいものはどれか。","c":["なりて","ために","たりて","なして"],"a":1,"e":"「人の為に謀りて忠ならざるか」。「為＋名詞＋動詞」の形で、名詞「人」から返って「〜のために」と読み、下の動詞「謀」に掛かる。「人と為りて」「人たりて」「人を為して」では、あとの「謀る」につながらない。（論語・学而）"},{"g":"goku-tagi","q":"「父母宗族、皆《為》戮没」（戮没＝殺され、奴隷にされる）の傍線部の働きとして最も適当なものはどれか。","c":["受身「〜される」を表す","目的「〜のために」を表す","断定「〜である」を表す","動作「〜をする」を表す"],"a":0,"e":"「父母宗族、皆戮没せらる」。「為」は動詞の上に付いて受身を表すことがあり、「る・らる」と読む。父母や一族は殺される側なので受身。「為A所B」の形でなくても受身になる。「ために」と読むなら、下に名詞が要る。（史記・刺客列伝）"},{"g":"goku-tagi","q":"「古人秉燭夜遊、良有《以》也」（秉燭＝灯を手に持つ）の傍線部の読みとして正しいものはどれか。","c":["もつて","ゆゑ","おもふ","ひきゐる"],"a":1,"e":"「古人燭を秉りて夜遊ぶ、良に以有るなり」。「有」の下で名詞として働く「以」は「ゆゑ」と読み、「理由・わけ」。「もつて」は下に名詞や動詞が続く場合の読み。「おもふ」「ひきゐる」も以の読みだが、「有」の目的語にはならない。（李白「春夜宴桃李園序」）"},{"g":"goku-tagi","q":"「《自》古皆有死、民無信不立」の傍線部の読みとして正しいものはどれか。","c":["みづから","おのづから","したがひて","より"],"a":3,"e":"「古より皆死有り、民信無くんば立たず」。下に時を表す名詞「古」があり、そこから返って読むので起点の「より」。「みづから（自分で）」「おのづから（自然に）」は副詞で、すぐ下に動詞が続く。下から返るかどうかで見分ける。（論語・顔淵）"},{"g":"goku-tagi","q":"「桃李不言、下《自》成蹊」（蹊＝小道）の傍線部の読みとして正しいものはどれか。","c":["おのづから","みづから","より","よりて"],"a":0,"e":"「桃李言はざれども、下自ら蹊を成す」。桃や李は何も言わないが、人が集まって木の下にひとりでに道ができる。意志をもたない物事が自然にそうなるので「おのづから」。「みづから」は人が自分の意志でする場合。「より」は下の名詞から返る場合。（史記・李将軍列伝）"},{"g":"goku-tagi","q":"「笑問客《従》何処来」の傍線部の読みとして正しいものはどれか。","c":["したがひ","したがへ","より","よつて"],"a":2,"e":"「笑ひて問ふ客は何れの処より来ると」。下に場所を問う「何処」があり、そこから返るので起点の「より」（自と同じ）。「したがふ（ついて行く）」「したがへ（引き連れ）」は動詞で、下に従う相手や連れる人が来る。（賀知章「回郷偶書」）"},{"g":"goku-tagi","q":"「沛公起《如》厠」の傍線部の読みとして正しいものはどれか。","c":["ゆく","ごとし","しく","もし"],"a":0,"e":"「沛公起ちて厠に如く」。下に場所「厠」があり、述語として働くので動詞「ゆく」。「ごとし」は「〜のようだ」と別の物にたとえる場合、「しく」は多く「不如（しかず）」の形、「もし」は文頭で仮定を表す場合の読みである。（史記・項羽本紀）"},{"g":"goku-tagi","q":"「吾翁即《若》翁」（翁＝父。義兄弟の約束をした相手への言葉）の傍線部の読みとして正しいものはどれか。","c":["もし","なんぢ","ごとき","しく"],"a":1,"e":"「吾が翁は即ち若が翁なり」。私の父はつまりおまえの父だ、という劉邦の言葉。名詞「翁」の上で「おまえの」と人を指すので「なんぢ」。「もし」は仮定、「ごとし」は比況、「しく」は「不若」の形で比較を表す場合の読みである。（史記・項羽本紀）"},{"g":"goku-tagi","q":"「孟子《見》梁恵王」の傍線部の意味として最も適当なものはどれか。","c":["ながめる","姿を現す","お目にかかる","見られる"],"a":2,"e":"「孟子梁の恵王に見ゆ」。「見」は「まみゆ」と読み、身分の高い人に会うこと。王をただ眺めたのではない。「姿を現す」は「あらはる」と読む場合。「見られる」は受身に取った誤りで、受身なら「見」の下に動詞が続く。（孟子・梁恵王上）"},{"g":"goku-tagi","q":"「図窮而匕首《見》」（図＝巻いた地図。匕首＝短剣）の傍線部の読みとして正しいものはどれか。","c":["まみゆ","みらる","みす","あらはる"],"a":3,"e":"「図窮まりて匕首見る」。地図を開ききると、隠してあった短剣が出てきた。隠れていた物が表に出るので「あらはる」（現と同じ）。「まみゆ」は貴人に会うこと。「みらる」は受身、「みす」は人に見せる意味で、どれも短剣が主語のここには合わない。（戦国策・燕策）"},{"g":"goku-tagi","q":"「学不可以《已》」の傍線部の読みとして正しいものはどれか。","c":["すでに","のみ","やむ","はなはだ"],"a":2,"e":"「学は以て已むべからず」。「可」の下で述語になるので動詞「やむ」、「途中でやめる」の意味。「すでに」は動詞の上に付く副詞、「のみ」は文末で限定を表す助字（而已）、「はなはだ」は程度を表す副詞としての読みである。（荀子・勧学）"},{"g":"goku-tagi","q":"「温《故》而知新」の傍線部の意味として最も適当なものはどれか。","c":["古い事がら","理由やわけ","わざとした事","亡くなった人"],"a":0,"e":"「故きを温めて新しきを知る」。「新」と対になっているので、「故」は「ふるし」と読み、古い事がら・昔の学問。「理由」は「ゆゑ」、「わざと」は「ことさらに」と読む場合の意味。対になる字を手がかりに意味を決める。（論語・為政）"},{"g":"goku-tagi","q":"「知而《故》問」（作例。知っているのに尋ねる）の傍線部の読みとして正しいものはどれか。","c":["ゆゑに","もとより","ふるく","ことさらに"],"a":3,"e":"「知りて故らに問ふ」。知っているのに尋ねるのだから、「故」は「わざと」の意味で「ことさらに」と読む。「ゆゑに（だから）」では、知っていることが尋ねる理由になってしまい合わない。「もと」「ふるし」も故の読みだが、動詞「問」に掛からない。（作例）"},{"g":"goku-tagi","q":"「不足為外人《道》也」の傍線部の読みとして正しいものはどれか。","c":["みち","いふ","みちびく","よる"],"a":1,"e":"「外人の為に道ふに足らざるなり」。村の外の人に話すほどのことではない、の意味。「為外人」を受けて述語になるので、動詞「いふ」。「みち」は名詞、「みちびく」は下に導く相手が来る場合、「よる」は「〜を通る」意味の読みである。（陶淵明「桃花源記」）"},{"g":"goku-tagi","q":"「近者《説》、遠者来」（政治のあり方を問われた孔子の答え）の傍線部の意味として最も適当なものはどれか。","c":["説明する","説得する","解き放つ","喜ぶ"],"a":3,"e":"「近き者説び、遠き者来る」。近くの民が喜び、遠くの民が慕ってやって来る、の意味。「説」は「悦」と同じで「よろこぶ」と読む。「説明する（とく）」「説得する（ぜいす）」では、「遠き者来る」と並ぶ民の様子にならない。（論語・子路）"},{"g":"goku-tagi","q":"「君子去仁、《悪乎》成名」の傍線部の読みとして正しいものはどれか。","c":["にくみてか","あしくして","いづくにか","ああ"],"a":2,"e":"「君子仁を去りて、悪くにか名を成さん」。君子が仁を捨てたら、どこで名を成せようか、という反語。「悪乎」は「いづくにか」と読む疑問・反語の語。「にくむ」は下に憎む相手が続く動詞、「あし」は形容詞、「ああ」は嘆きの声としての読みである。（論語・里仁）"},{"g":"goku-tagi","q":"「唯仁者能好人、能《悪》人」の傍線部と同じ読み・意味の「悪」を含むものはどれか。","c":["悪在其為民父母也","悪紫之奪朱也","人之性悪","恥悪衣悪食者"],"a":1,"e":"傍線部は「能く人を悪む」で、「好」と対になる動詞「にくむ」。同じものは「紫の朱を奪ふを悪む」。「悪くにか在る」は疑問・反語、「人の性は悪なり」は善の反対、「悪衣悪食」は粗末だという意味である。下に憎む相手が続くかで見分ける。（論語・里仁）"},{"g":"goku-tagi","q":"「范増《数》目項王」の傍線部の読みとして正しいものはどれか。","c":["しばしば","かぞへて","せめて","かず"],"a":0,"e":"「范増数項王に目す」。范増は何度も項王に目くばせした。動詞「目す」の上にある副詞なので「しばしば」、「たびたび」の意味。「かぞふ」「せむ（罪を数え上げて責める）」は動詞で、下に目的語が来る。「かず」は名詞である。（史記・項羽本紀）"},{"g":"goku-tagi","q":"孟浩然の詩の題「《過》故人荘」（荘＝いなかの家。招かれて訪ねた詩）の傍線部の意味として最も適当なものはどれか。","c":["通り過ぎる","立ち寄る","まちがえる","とがめる"],"a":1,"e":"「故人の荘に過る」。旧友に招かれてその家を訪ねる詩なので、「過」は「よぎる」と読み、「立ち寄る・訪ねる」。「通り過ぎる（すぐ）」では訪ねたことにならない。「まちがえる（あやまつ）」「とがめる」も過の意味だが、ここには合わない。（孟浩然「過故人荘」）"},{"g":"goku-tagi","q":"「秦昭王聞之、使人《遺》趙王書」の傍線部の読みとして正しいものはどれか。","c":["のこす","わする","すつ","おくる"],"a":3,"e":"「秦の昭王之を聞き、人をして趙王に書を遺らしむ」。下に「趙王（相手）」「書（物）」と二つの目的語があるので、「遺」は「おくる」と読み、「贈る・届ける」。「のこす」「わする」「すつ」も遺の読みだが、相手と物の両方は取らない。（史記・廉頗藺相如列伝）"},{"g":"goku-tagi","q":"「季康子問政於孔子。孔子《対》曰、政者正也」の傍線部の意味として最も適当なものはどれか。","c":["お答えする","向かい合う","反対する","つり合う"],"a":0,"e":"「孔子対へて曰はく、政は正なり」。「対」は「こたふ」と読み、目上の人の問いにかしこまって答えること。ここは大夫の季康子への返事。「向かい合う（むかふ）」も対の意味だが、「対曰」の形では「こたふ」に決まる。「反対する」意味はない。（論語・顔淵）"},{"g":"goku-tagi","q":"「旦日不可不蚤自来《謝》項王」（旦日＝明朝。蚤＝早。項王は沛公に腹を立てている）の傍線部の意味として最も適当なものはどれか。","c":["礼を言う","ことわる","わびる","別れを告げる"],"a":2,"e":"「旦日蚤く自ら来りて項王に謝せざるべからず」。項王の怒りを解くよう勧める言葉なので、「謝」は「わびる」。漢文の「謝」は、わびる・礼を言う・断る・別れを告げると幅が広く、現代語の「感謝」とは限らない。場面から決める。（史記・項羽本紀）"},{"g":"goku-tagi","q":"「項王曰、『壮士。賜之卮酒』。……噲拝《謝》、起、立而飲之」（卮酒＝大杯の酒）の傍線部の意味として最も適当なものはどれか。","c":["礼を言う","わびる","ことわる","立ち去る"],"a":0,"e":"「噲拝謝し、起ち、立ちながらにして之を飲む」。酒を与えられた樊噲が、拝礼して受け、飲んだ場面なので「礼を言う」。飲んでいるので「ことわる」ではなく、わびる理由もない。同じ鴻門の会の中でも、「謝」は場面ごとに意味が変わる。（史記・項羽本紀）"},{"g":"goku-tagi","q":"「《辞》達而已矣」の傍線部の意味として最も適当なものはどれか。","c":["辞退すること","言葉や文章","別れのあいさつ","言いわけ"],"a":1,"e":"「辞は達するのみ」。言葉は、意味が相手に伝わればそれでよい、の意味。主語になる名詞なので「ことば」。「辞す（辞退する）」「辞す（別れを告げる）」は動詞として働く場合の意味で、「達す」の主語にはならない。（論語・衛霊公）"},{"g":"goku-tagi","q":"「今者出、未《辞》也、為之奈何」（宴席を黙って抜け出した沛公の言葉）の傍線部の意味として最も適当なものはどれか。","c":["辞退する","言葉を述べる","別れを告げる","言いわけをする"],"a":2,"e":"「今者出づるに、未だ辞せざるなり、之を為すこと奈何」。黙って宴席を出て来たので、まだ別れのあいさつをしていない、と気にしている。「辞」は「別れを告げる」。ここには断る物がないので、「辞退する」ではない。（史記・項羽本紀）"},{"g":"goku-yomi","q":"「親賢臣、遠小人、此先漢《所以》興隆也」の傍線部の読みとして正しいものはどれか。","c":["ゆゑに","ゆゑん","ところもつて","いはゆる"],"a":1,"e":"「此れ先漢の興隆せし所以なり」。「所以」は二字で「ゆゑん」と読み、「理由・わけ」（または手段）。一字ずつ「ところもつて」とは読まない。「ゆゑに」は故、「いはゆる」は所謂の読みである。（諸葛亮「出師表」）"},{"g":"goku-yomi","q":"「《吾所以為此者》、以先国家之急而後私讎也」（私讎＝個人的なうらみ）の傍線部の現代語訳として最も適当なものはどれか。","c":["私がこのようにする理由は","私がこのようにした結果は","私がこのようにする場所は","私がこのようにするためには"],"a":0,"e":"「吾の此を為す所以の者は、国家の急を先にして私讎を後にするを以てなり」。「所以〜者、以…也」は「〜する理由は…だからだ」と理由を説明する形。「場所」は「所」の字に引かれた誤り。「結果」は原因と結果の向きが逆である。（史記・廉頗藺相如列伝）"},{"g":"goku-yomi","q":"「《以為》畏狐也」（虎は、獣たちが自分を恐れたのだと気づかずに）の傍線部の読みとして正しいものはどれか。","c":["ゆゑんは","おもへらく","いはゆる","おもひみるに"],"a":1,"e":"「以為へらく狐を畏るるなりと」。「以為」は二字で「おもへらく」と読み、「〜と思う」。下に思った内容が続く（「以て〜と為す」と読んでも意味は同じ）。「ゆゑん」は所以、「いはゆる」は所謂、「おもひみるに」は惟の読みである。（戦国策・楚策）"},{"g":"goku-yomi","q":"「此《所謂》戦勝於朝廷」の傍線部の読みとして正しいものはどれか。","c":["いはんや","おもへらく","ゆゑん","いはゆる"],"a":3,"e":"「此れ所謂朝廷に戦勝するなり」。「所謂」は二字で「いはゆる」と読み、「世に言うところの」。戦場に出ず朝廷にいたまま勝つ、とまとめる所。「いはんや」は況、「おもへらく」は以為、「ゆゑん」は所以の読み。二字で読む語は組で覚える。（戦国策・斉策）"},{"g":"goku-yomi","q":"「《何為》其然也」（客の吹く簫の音がひどく悲しげなのを聞いて尋ねる）の傍線部の読みとして正しいものはどれか。","c":["なんすれぞ","いかんぞ","なんとなれば","いづくにか"],"a":0,"e":"「何為れぞ其れ然るや」。「何為」は「なんすれぞ」と読み、「どうして」と理由を問う。「いかんぞ」は如何・奈何の読み。「なんとなれば（なぜかというと）」は何則で、自分で理由を述べるときの語。「いづくにか」は場所を問う。（蘇軾「前赤壁賦」）"},{"g":"goku-yomi","q":"「《何以》報徳」（「怨みに徳で報いるのはどうか」と問われた孔子の言葉）の傍線部の読みとして正しいものはどれか。","c":["なんすれぞ","いかんせん","なにをもつてか","なんとなれば"],"a":2,"e":"「何を以てか徳に報いん」。怨みに徳で報いるなら、徳には何でもって報いるのか、の意味。「何以」は「なにをもつて（か）」と読み、手段や理由を問う。「なんすれぞ」は何為、「いかんせん」は如何・奈何、「なんとなれば」は何則の読み。（論語・憲問）"},{"g":"goku-yomi","q":"「貧而無諂、富而無驕、《何如》」の傍線部の現代語訳として最も適当なものはどれか。","c":["どうでしょうか","どうしましょうか","なぜでしょうか","どちらでしょうか"],"a":0,"e":"「貧しくして諂ふこと無く、富みて驕ること無きは、何如」。「何如」は「いかん」と読み、「どのようであるか」と状態や評価を問う。「どうしようか」と方法・処置を問うのは、字の順が逆の「如何」（いかんせん）。「どちら」は孰の意味。（論語・学而）"},{"g":"goku-yomi","q":"「《如太行・王屋何》」（太行・王屋＝二つの大きな山。山を崩そうとする老人に妻が言う）の傍線部の読みとして正しいものはどれか。","c":["太行・王屋はいかん","太行・王屋をいかんせん","太行・王屋のごときはなんぞ","太行・王屋にしくはなんぞ"],"a":1,"e":"「太行・王屋を如何せん」。「如何」は目的語を二字の間に挟み、「〜を如何せん」と読んで、「〜をどうすることができようか」と方法・処置を問う（ここは反語）。「いかん」だけなら状態を問う何如。「如」を「ごとし」「しく」とは読まない。（列子・湯問）"},{"g":"goku-yomi","q":"「浮生若夢、為歓《幾何》」の傍線部の読みとして正しいものはどれか。","c":["いかんぞ","なんぞや","いくばくぞ","いづれぞ"],"a":2,"e":"「浮生は夢のごとし、歓を為すこと幾何ぞ」。「幾何」は「いくばく」と読み、数量や時間が「どれほど」かを問う。ここは「楽しめる時はどれほどもない」という気持ち。「いかん」は何如、「いづれ」は孰の読みである。（李白「春夜宴桃李園序」）"},{"g":"goku-yomi","q":"「道也者、不可《須臾》離也」の傍線部の意味として最も適当なものはどれか。","c":["長い年月","必要なとき","最後のとき","わずかの間"],"a":3,"e":"「道なる者は、須臾も離るべからざるなり」。道は、ほんのわずかの間も離れてはならないもの。「須臾」は「しゆゆ」と読み、ごく短い時間を表す。「必要」は再読文字「須（すべからく〜べし）」の意味に引かれた誤りである。（中庸）"},{"g":"goku-yomi","q":"「《少焉》、月出於東山之上」の傍線部の読みとして正しいものはどれか。","c":["すこしくして","わかくして","しばらくして","すくなくして"],"a":2,"e":"「少焉（しばらく）して、月東山の上に出づ」。「少焉」は「しばらくして」と読み、少し時間がたつこと。有頃・頃之・少頃も同じ意味。「すこし」「わかし」「すくなし」は「少」の別の読みで、文頭で時の経過を表すここには合わない。（蘇軾「前赤壁賦」）"},{"g":"goku-yomi","q":"「《左右》欲刃相如」（秦王の宮殿での場面。刃＝切り殺す）の傍線部の意味として最も適当なものはどれか。","c":["そばに仕える家臣たち","左右に並んだ敵の軍勢","あれこれと迷う気持ち","相如に従って来た者たち"],"a":0,"e":"「左右相如を刃せんと欲す」。秦王のそばに仕える者たちが、無礼な相如を切ろうとした。「左右」は「さいう」と読み、君主の側近。方向の左と右ではなく、そこにいる人を指す。相如を切ろうとするのだから、相如の従者ではない。（史記・廉頗藺相如列伝）"},{"g":"goku-yomi","q":"「《百姓》足、君孰与不足」の傍線部の読みと意味の組み合わせとして正しいものはどれか。","c":["ひやくしやう／農民","ひやくせい／役人","ひやくしやう／人民","ひやくせい／人民"],"a":3,"e":"「百姓足らば、君孰と与にか足らざらん」。人民が豊かなら、君主はだれと貧しさをともにしようか（君主も豊かになる）。漢文の「百姓」は「ひやくせい」と読み、多くの姓の人々＝人民一般。農民に限らず、役人のことでもない。（論語・顔淵）"},{"g":"goku-yomi","q":"「《寡人》之於国也、尽心焉耳矣」（梁の恵王の言葉）の傍線部の説明として最も適当なものはどれか。","c":["王が家臣を親しんで呼ぶ語","王がへりくだって言う自称","夫に先立たれた人を指す語","数の少ない民を指す語"],"a":1,"e":"「寡人の国に於けるや、心を尽くすのみ」。「寡人」は「徳の寡（すく）ない人」の意味で、王や諸侯が自分をへりくだって言う語。話しているのが王なら「私」と訳す。「寡婦」や「寡（すく）なし」から別の意味を考えない。（孟子・梁恵王上）"},{"g":"goku-yomi","q":"「臣等《不肖》、請辞去」（家来たちが主人に暇を願い出る言葉）の傍線部の意味として最も適当なものはどれか。","c":["似ていない","認めない","孝行でない","愚かである"],"a":3,"e":"「臣等不肖なり、請ふ辞し去らん」。「不肖」は「ふせう」と読み、もとは親や師に似ず劣っていること。そこから「愚か・才能がない」の意味で、自分をへりくだるときにも使う。「認めない」は「肯」との取り違え。「似ていない」では文意が通らない。（史記・廉頗藺相如列伝）"},{"g":"goku-yomi","q":"「《小人》之過也必文」（文＝うわべを飾る）の傍線部の読みと意味の組み合わせとして正しいものはどれか。","c":["せうじん／年の若い人","こびと／体の小さい人","せうじん／徳のない人","せうにん／身分の低い人"],"a":2,"e":"「小人の過つや必ず文る」。徳のない人は、過ちを犯すと必ず取りつくろう。「小人」は「せうじん」と読み、君子の反対で、徳のないつまらない人を指す。年齢や体の大きさのことではなく、ここでは身分の話でもない。（論語・子張）"},{"g":"goku-yomi","q":"「此之謂《大丈夫》」（富にも貧しさにも権力にも心を動かされない人について）の傍線部の意味として最も適当なものはどれか。","c":["心配のいらない確かな状態","志を曲げない立派な男子","体が強くて健康な人","年長で頼りになる夫"],"a":1,"e":"「此を之れ大丈夫と謂ふ」。「大丈夫」は「だいぢやうふ」と読み、志を曲げない立派な男子。「丈夫」は一人前の男のこと。「心配ない」という現代語の意味は後に日本でできた使い方で、漢文にはない。体の強さや夫のことでもない。（孟子・滕文公下）"},{"g":"goku-yomi","q":"「《夫子》温・良・恭・倹・譲以得之」（弟子の子貢の言葉）の傍線部が指すものとして最も適当なものはどれか。","c":["先生である孔子","世の中の男たち","ある夫とその子","国の役人たち"],"a":0,"e":"「夫子は温・良・恭・倹・譲、以て之を得たり」。「夫子」は「ふうし」と読み、先生・長者への敬称。『論語』で弟子が言えば孔子を指す。「夫」を「をつと」「男」、「子」を「こ」と分けて取らない。一字の「子」も同じく敬称になる。（論語・学而）"},{"g":"goku-yomi","q":"「有酒食、《先生》饌」（孝について述べた言葉。饌＝すすめて食べさせる）の傍線部の意味として最も適当なものはどれか。","c":["学問を教える教師","父や兄などの年長者","先に生まれた子ども","亡くなった先祖"],"a":1,"e":"「酒食有れば、先生に饌す」。ごちそうがあれば年長者にすすめる、の意味。「先生」は文字どおり「先に生まれた人」で、ここでは父兄。教師の意味でも使うが、孝を問われた場面なので年長者。「子ども」では先後が逆になる。（論語・為政）"},{"g":"goku-yomi","q":"「《足下》事皆成、有功」（占い師が、相談に来た陳勝たちに言う）の傍線部の意味として最も適当なものはどれか。","c":["わたくし","家来たち","足もと","あなた"],"a":3,"e":"「足下の事皆成り、功有らん」。「足下」は「そくか」と読み、同輩や相手を敬って呼ぶ語で「あなた」。名を直接呼ばず、足もとに申し上げるという気持ちから。自分を指す語ではなく、場所の「足もと」でもない。（史記・陳渉世家）"},{"g":"goku-yomi","q":"「《子》誠斉人也、知管仲・晏子而已矣」（孟子が弟子の公孫丑に言う）の傍線部の意味として最も適当なものはどれか。","c":["あなたは","あなたの子は","孔子先生は","世の君子は"],"a":0,"e":"「子は誠に斉人なり、管仲・晏子を知るのみ」。目の前の相手に言うので、「子」は二人称の「あなた」。「子曰」の「子」は先生（孔子）を指すが、ここは孟子の言葉で、孔子の話ではない。会話の中の「子」はまず二人称を考える。（孟子・公孫丑上）"},{"g":"goku-yomi","q":"「別有天地非《人間》」の傍線部の読みと意味の組み合わせとして正しいものはどれか。","c":["にんげん／人類","じんかん／人と人の仲","じんかん／俗世間","にんげん／俗世間"],"a":2,"e":"「別に天地の人間に非ざる有り」。ここには俗世間とは違う別世界がある、の意味。漢文の「人間」は「じんかん」と読み、人の住む世の中・俗世間。「人類・人そのもの」を指すのは日本での使い方で、漢文では「人」一字で言う。（李白「山中問答」）"},{"g":"goku-yomi","q":"「《故人》西辞黄鶴楼」（旅立つ孟浩然を見送る詩）の傍線部の意味として最も適当なものはどれか。","c":["昔なじみの友","亡くなった人","昔の偉い人","年老いた人"],"a":0,"e":"「故人西のかた黄鶴楼を辞す」。「故」は「ふるい・以前からの」で、「故人」は昔なじみの友、旧友。作者が見送っている孟浩然を指す。「亡くなった人」は現代語の意味で、旅立つ人を見送るこの詩には合わない。（李白「黄鶴楼送孟浩然之広陵」）"},{"g":"goku-yomi","q":"「国破山河在、《城》春草木深」の傍線部の意味として最も適当なものはどれか。","c":["天守のある城","城壁で囲まれた町","天子の住む宮殿","国境を守るとりで"],"a":1,"e":"「国破れて山河在り、城春にして草木深し」。中国の町は周りを城壁で囲んだので、「城」は町全体を指す。ここは都の長安。日本の天守のある城を思い浮かべると、町が荒れて草木が茂る情景が読めない。（杜甫「春望」）"},{"g":"goku-yomi","q":"「簞食壺漿、以迎王《師》」（簞食壺漿＝竹の器の飯と、つぼの飲み物）の傍線部の意味として最も適当なものはどれか。","c":["先生","使者","軍隊","都"],"a":2,"e":"「簞食壺漿して、以て王の師を迎ふ」。民が食べ物と飲み物を用意して王の軍隊を迎える、の意味。「師」には「軍隊」の意味があり、「出師（軍を出す）」「王師」と使う。「先生」では、飯を持って迎える相手として合わない。「都」は「京師」の場合。（孟子・梁恵王下）"},{"g":"goku-yomi","q":"「夜来風雨声、《花落知多少》」の傍線部の現代語訳として最も適当なものはどれか。","c":["花は少しだけ散ったと分かる","花は多くも少なくも散らない","花の散るのを知る人は少ない","花はどれほど散っただろうか"],"a":3,"e":"「花落つること知る多少」。「多少」は「どれほど」と数量を問う疑問の語で、ここは「どれほど多く」の気持ち。「知」は「さぞ〜だろう」の含みで、分かったと言い切るのではない。「少しだけ」は現代語の「多少」に引かれた誤り。（孟浩然「春暁」）"},{"g":"goku-yomi","q":"「《遽》契其舟」（舟から水中に剣を落とした人の動作。契＝刻みを付ける）の傍線部の読みとして正しいものはどれか。","c":["つひに","ひそかに","にはかに","しきりに"],"a":2,"e":"「遽かに其の舟に契む」。剣を落とした人が、あわてて舟ばたに印を刻んだ。「遽」は「にはかに」と読み、「急いで・あわてて」。「つひに」は遂・卒、「ひそかに」は私・窃、「しきりに」は頻の読み。「何遽（なんぞ）」の形もある。（呂氏春秋・察今）"},{"g":"goku-yomi","q":"「少壮不努力、老大《徒》傷悲」の傍線部の読みとして正しいものはどれか。","c":["いたづらに","ともがら","かちにて","したがひて"],"a":0,"e":"「少壮にして努力せずんば、老大にして徒らに傷悲せん」。若いときに努力しなければ、年老いてむなしく悲しむだけだ。「徒」は副詞で「いたづらに」、「むだに・むなしく」。「ともがら（仲間）」「かち（徒歩）」は名詞の読み。「従」は形の似た別の字。（楽府「長歌行」）"},{"g":"goku-yomi","q":"「獣見之皆《走》」（之＝虎）の傍線部の意味として最も適当なものはどれか。","c":["走り寄る","歩き回る","付き従う","逃げる"],"a":3,"e":"「獣之を見て皆走る」。獣たちは虎を見てみな逃げた。漢文の「走」は速く走ることで、多く「逃げる」の意味になる（敗走）。「歩き回る」は現代中国語の「走（歩く）」に引かれた取り方。虎を見たのだから、走り寄ったり従ったりはしない。（戦国策・楚策）"},{"g":"goku-yomi","q":"「《無乃不可乎》」（遠い国を攻めようとする君主を、老臣がいさめる言葉）の現代語訳として最も適当なものはどれか。","c":["よくないことはありません","よくないのではありませんか","決してしてはなりません","できないはずがありません"],"a":1,"e":"「乃ち不可なる無からんや」。「無乃〜乎」は「〜ではあるまいか」と、相手に遠慮して控えめに自分の判断を述べる形。強く禁止する言い方ではない。「よくないことはない」は二重否定に取ったもので、意味が反対になる。（春秋左氏伝・僖公三十二年）"},{"g":"kaeriten","q":"「朋有り遠方より来たる、亦楽しからずや」（友がいて遠くから訪ねて来る、なんと楽しいことではないか）と読むための返り点の付け方として正しいものはどれか。","c":["有[下]朋自[二]遠方[一]来[上]、不[二]亦楽[一]乎","有[レ]朋自[二]遠方[一]来、不[二]亦楽[一]乎","有[レ]朋自[レ]遠方来、不[二]亦楽[一]乎","有朋自[二]遠方[一]来、不[二]亦楽[一]乎"],"a":1,"e":"「朋→有」は一字返りなのでレ点、「遠方→自」は二字へだてるので一二点。上下点を使う付け方は「朋の遠方より来たる有り」という別の読み方になり、示した書き下し文と合わない。「自」にレ点では「遠」からしか返れず、「有」に返り点がなければ「有」を先に読んでしまう。（論語・学而）"},{"g":"kaeriten","q":"「過ちて改めざる、是を過ちと謂ふ」（過ちを犯して改めないこと、これを本当の過ちという）と読むための返り点の付け方として正しいものはどれか。","c":["過而不改、是謂[レ]過矣","過而不[レ]改、是[レ]謂過矣","過[レ]而不[レ]改、是謂[レ]過矣","過而不[レ]改、是謂[レ]過矣"],"a":3,"e":"「改→不」「過→謂」はどちらも一字返りなのでレ点。「不」は返読文字で、返り点がなければ「改」より先に読むことになる。「是」にレ点を付けると「謂→是」と返って「過」が後に残る。置き字の「而」から上の字へ返ることはない。（論語・衛霊公）"},{"g":"kaeriten","q":"「女会稽の恥を忘れたるか」（おまえは会稽山で受けた恥を忘れたのか）と読むための返り点の付け方として正しいものはどれか。","c":["女忘[二]会稽之恥[一]邪","女忘[レ]会稽之恥邪","女忘[二]会稽[一]之恥邪","女忘[二]会稽之恥邪[一]"],"a":0,"e":"「会稽之恥」の四字を読んでから「忘」へ返るので一二点を使い、一点は返る直前の「恥」に付ける。レ点は一字しか返れない。「稽」に一点では「会稽を忘る」で切れて「之恥」が残る。文末の「邪」は疑問を表す字で、返り点の外に置いて最後に読む。（十八史略・春秋戦国）"},{"g":"kaeriten","q":"「世に伯楽有りて、然る後に千里の馬有り」（世の中に馬を見分ける名人がいて、はじめて千里を走る名馬が現れる）と読むための返り点の付け方として正しいものはどれか。","c":["世有[レ]伯楽、然後有[二]千里馬[一]","世有[二]伯楽[一]、然後有[二]千里馬[一]","世有[二]伯楽[一]、然後有[二]千里[一]馬","世有[二]伯楽[一]、然後有[レ]千里馬"],"a":1,"e":"「有」は返読文字。前半は「伯楽」の二字、後半は「千里馬」の三字を読んでから「有」へ返るので、どちらも一二点で、一点は返る直前の字に付ける。レ点では直下の一字からしか返れない。「里」に一点では「千里有る馬」の順になる。（韓愈「雑説」）"},{"g":"kaeriten","q":"「吾十有五にして学に志す」（私は十五歳で学問に志した）と読むための返り点の付け方として正しいものはどれか。","c":["吾十有五而志[二]于学[一]","吾十有五而志[レ]于学","吾十有五而志于[レ]学","吾十有[レ]五而志[二]于学[一]"],"a":0,"e":"「于」は置き字で読まないが、一字として数える。「学→志」は「于」をはさんで返るので、レ点でなく一二点になる。「志」にレ点では直下の「于」から返ることになり、「于」にレ点では読まない「于」へ返ってしまう。「十有五」は上から順に読む。（論語・為政）"},{"g":"kaeriten","q":"「天下の英才を得て之を教育す」（天下の優れた才能の持ち主を得て、これを教え育てる）と読むための返り点の付け方として正しいものはどれか。","c":["得[二]天下英才[一]而教[二]=育之[一]","得[二]天下英才[一]而教育[レ]之","得[二]天下英[一]才而教[二]=育之[一]","得[二]天下英才[一]而教[レ]育之"],"a":0,"e":"「教育」は二字で一語の熟語。下から熟語へ返るときは、すぐ下の一字からでもレ点でなく一二点を使い、二点を上の字「教」に付けて二字をハイフンで結ぶ。「育」や「教」にレ点を付けると、熟語が割れてしまう。前半の一点は、返る直前の「才」に付ける。（孟子・尽心上）"},{"g":"kaeriten","q":"「之を知る者は之を好む者に如かず」（あることを知っているだけの人は、それを好む人にはかなわない）と読むための返り点の付け方として正しいものはどれか。","c":["知[レ]之者不[二]如好[レ]之者[一]","知[レ]之者不[レ]如[レ]好[レ]之者","知[レ]之者不[レ]如[二]好[レ]之[一]者","知[レ]之者不[レ]如[二]好[レ]之者[一]"],"a":3,"e":"後半は「之→好」とレ点で返って「者」を読み、一点の「者」から二点の「如」へ、さらにレ点で「不」へ返る。「不」に二点では「如」を「好之者」より先に読む。「如」にレ点を付けたり、一点を「之」に付けたりすると、下の「者」が外に残って「如かず」の後に読むことになる。（論語・雍也）"},{"g":"kaeriten","q":"「虎百獣を求めて之を食らひ、狐を得たり」（虎がさまざまな獣を探し求めては食べていて、狐をつかまえた）と読むための返り点の付け方として正しいものはどれか。","c":["虎求[レ]百獣而食[レ]之、得[レ]狐","虎求[二]百獣而食[一レ]之、得[レ]狐","虎求[二]百獣[一]而食之、得[レ]狐","虎求[二]百獣[一]而食[レ]之、得[レ]狐"],"a":3,"e":"「百獣→求」は二字へだてるので一二点、「之→食」「狐→得」は一字返りなのでレ点。「求」にレ点では「百」からしか返れない。「食」を一レ点にすると「百獣にして之を食らふを求む」と、「求」が最後まで後回しになる。（戦国策・楚策）"},{"g":"kaeriten","q":"「五十歩を以て百歩を笑はば、則ち何如」（五十歩逃げた者が百歩逃げた者を笑ったとしたら、どうでしょうか）と読むための返り点の付け方として正しいものはどれか。","c":["以[二]五十[一]歩笑[二]百歩[一]、則何如","以[二]五十歩[一]笑[レ]百歩、則何如","以[二]五十歩[一]笑[二]百歩[一]、則何如","以[三]五十歩笑[二]百歩[一]、則何如"],"a":2,"e":"「五十歩→以」「百歩→笑」は、それぞれ二字以上へだてて返るので一二点。一点まで読めば組は閉じるので、同じ文に一二点を二組使ってよい。レ点では直下の一字からしか返れず、一点が「十」では「歩」が外に残る。一二三点にすると「以」を最後に読むことになる。（孟子・梁恵王上）"},{"g":"kaeriten","q":"「天帝我をして百獣に長たらしむ」（天の神は私を、あらゆる獣の長とならせた）と読むための返り点の付け方として正しいものはどれか。","c":["天帝使[三]我長[二]百獣[一]","天帝使[レ]我長[二]百獣[一]","天帝使[二]我長[一]百獣","天帝使[二]我長[レ]百獣[一]"],"a":0,"e":"使役「使ＡＢ」は「ＡをしてＢせしむ」。「我」を先に読み、「百獣→長→使」と返る。二字へだてて「長」へ、そこからさらに「使」へ返るので一二三点。「使」にレ点では「我」からすぐ返ってしまい、「長」にレ点では「百」からしか返れない。（戦国策・楚策）"},{"g":"kaeriten","q":"「蛇固より足無し、子安くんぞ能く之が足を為らん」（蛇にはもともと足がない、君にどうしてその足が描けようか）と読むための返り点の付け方として正しいものはどれか。","c":["蛇固無[レ]足、子安能為[レ]之足","蛇固無足、子安能為[二]之足[一]","蛇固無[レ]足、子安能為[二]之足[一]","蛇固無[レ]足、子安能[二]為之足[一]"],"a":2,"e":"「足→無」は一字返りなのでレ点。後半は「之足」の二字を読んでから「為」へ返るので一二点。「為」にレ点では「之」からしか返れない。「無」は返読文字で、返り点がなければ「足」より先に読む。二点を「能」に付けると「為」を「之足」より先に読む。（戦国策・斉策）"},{"g":"kaeriten","q":"「臣将軍と力を戮せて秦を攻む」（私は将軍と力を合わせて秦を攻めました）と読むための返り点の付け方として正しいものはどれか。","c":["臣与[三]将軍戮[二]力而攻[一レ]秦","臣与[二]将軍戮[一レ]力而攻[レ]秦","臣与[二]将軍[一]戮力而攻[レ]秦","臣与[二]将軍[一]戮[レ]力而攻[レ]秦"],"a":3,"e":"「与」は「と」と読む返読文字で、「将軍」の二字から返るので一二点。「力→戮」「秦→攻」は一字返りなのでレ点。「戮」を一レ点にしたり、全体を一二三点でつないだりすると、「力を戮す」や「秦を攻む」まで読んでから「与」に返ることになる。「戮」のレ点を落とすと「戮」を「力」より先に読む。（史記・項羽本紀）"},{"g":"kaeriten","q":"「故きを温めて新しきを知れば、以て師為るべし」（古いことを学び直して新しい意味を知るならば、人の師となることができる）と読むための返り点の付け方として正しいものはどれか。","c":["温[レ]故而知[レ]新、可[二]以為[一レ]師矣","温[レ]故而知[レ]新、可[レ]以為[レ]師矣","温[レ]故而知[レ]新、可[二]以為[一]師矣","温[レ]故而知[レ]新、可[二]以[レ]為師[一]矣"],"a":0,"e":"後半は「以」を読み、「師→為」と一字返ってから「可」へ返る。「為」はレ点で下から返られ、続けて一点として二点の「可」へ返るので一レ点。「可」にレ点では「以」からすぐ返る。「為」が一点だけでは「師」より先に読む。「以て」は上から読むので、「以」に返り点は付かない。（論語・為政）"},{"g":"kaeriten","q":"「鮑叔我を以て貪と為さず、我の貧しきを知ればなり」（鮑叔は私を欲ばりだとは考えなかった、私が貧しいのを知っていたからである）と読むための返り点の付け方として正しいものはどれか。","c":["鮑叔不[レ]以[レ]我為[レ]貪、知[二]我貧[一]也","鮑叔不[二]以[レ]我為[一レ]貪、知[二]我貧[一]也","鮑叔不[二]以[レ]我為[一]貪、知[二]我貧[一]也","鮑叔不[三]以[二]我為[一レ]貪、知[二]我貧[一]也"],"a":1,"e":"「以Ａ為Ｂ」は「ＡをもつてＢとなす」。「我→以」はレ点、「貪→為」もレ点で、「為」からさらに「不」へ返るので「為」は一レ点、「不」は二点。「不」にレ点では「以」のすぐ後に読む。「為」が一点だけでは「貪」より先に読む。「以」を二点にすると、「我」から「以」へ返れない。（史記・管晏列伝）"},{"g":"kaeriten","q":"「因りて其の耒を釈てて株を守り、復た兎を得んことを冀ふ」（そこで自分の鋤を捨てて切り株を見守り、もう一度兎を手に入れたいと願った）と読むための返り点の付け方として正しいものはどれか。","c":["因釈[二]其耒[一]而守[レ]株、冀[レ]復得[レ]兎","因釈[二]其耒[一]而守[レ]株、冀[二]復得[一]兎","因釈[二]其耒[一]而守[レ]株、冀[二]復得[一レ]兎","因釈[レ]其耒而守[レ]株、冀[二]復得[一レ]兎"],"a":2,"e":"後半は「復」を読み、「兎→得」と一字返ってから「冀」へ返るので、「得」は一レ点、「冀」は二点。「冀」にレ点では「復」のすぐ後に「冀」を読む。「得」が一点だけでは「兎」が最後に残る。前半の「其耒→釈」は二字へだてるので一二点。（韓非子・五蠹）"},{"g":"kaeriten","q":"「命を知らざれば、以て君子為る無きなり」（天命を知らなければ、君子となることはできない）と読むための返り点の付け方として正しいものはどれか。","c":["不[レ]知[レ]命、無[レ]以為[二]君子[一]也","不[レ]知[レ]命、無[三]以為[二]君子[一]也","不[レ]知[レ]命、無[二]以為[一]君子也","不[レ]知[レ]命、無[二]以為君子[一]也"],"a":1,"e":"後半は「以」を読み、「君子→為」と二字へだてて返り、そこからさらに「無」へ返るので一二三点。「無」にレ点では「以」からすぐ「無」へ返る。一二点だけで「子」から「無」へ返ると、「為」を「君子」より先に読んでしまう。（論語・堯曰）"},{"g":"kaeriten","q":"「猶ほ木に縁りて魚を求むるがごときなり」（ちょうど木によじ登って魚を探し求めるようなものである）と読むための返り点の付け方として正しいものはどれか。","c":["猶[レ]縁[レ]木而求[レ]魚也","猶[二]縁[レ]木而求[一レ]魚也","猶[二]縁[レ]木而求[一]魚也","猶[三]縁[二]木而求[一レ]魚也"],"a":1,"e":"再読文字「猶」の二度目「ごとし」は、「木に縁りて魚を求むる」全体を受けるので、「求」から返る。「求」は「魚」からレ点で返られ、一点として二点の「猶」へ返るので一レ点。「猶」にレ点では「縁」のすぐ後で「ごとし」と読む。「求」が一点だけでは「魚」が残る。「縁」を二点にすると「木」から返れず、「縁」を「求」の後に読むことになる。（孟子・梁恵王上）"},{"g":"kaeriten","q":"「外人の為に道ふに足らざるなり」（外の世界の人に話すほどのことではありません）と読むための返り点の付け方として正しいものはどれか。","c":["不[レ]足[三]為[二]外人[一]道也","不[下]足為[二]外人[一]道[上]也","不[レ]足[下]為[二]外人[一]道也[上]","不[レ]足[下]為[二]外人[一]道[上]也"],"a":3,"e":"「外人→為」を一二点で読んだあと、「道」から「足」へ返る。一二点をはさんで返るので上下点を使い、最後にレ点で「不」へ返る。三点にすると「為」からすぐ「足」へ返り、「道」が後に残る。下点を「不」に付けると「足」を最初に読む。上点は「道」に付け、「也」は最後に読む。（陶淵明「桃花源記」）"},{"g":"kaeriten","q":"「馬を食ふ者は、其の能の千里なるを知りて食はざるなり」（馬を飼う者は、その馬に千里を走る力があると知ったうえで飼っているのではない）と読むための返り点の付け方として正しいものはどれか。","c":["食[レ]馬者不[レ]知[二]其能千里[一]而食也","食[レ]馬者不[下]知[二]其能千里[一]而食[上]也","食[レ]馬者不[下]知[二]其能[一]千里而食[上]也","食[レ]馬者不[下]知[二]其能千里[一]而食也[上]"],"a":1,"e":"「不」は「知りて食ふ」全体を打ち消すので、一二点（其能千里→知）をはさんで、下の「食」から上下点で返る。「不」にレ点では「知らずして食ふ」となり、打ち消す範囲が変わる。一点が「能」では「千里」が外に残る。上点は「食」に付け、「也」は最後に読む。（韓愈「雑説」）"},{"g":"kaeriten","q":"「国家の急を先にして私讎を後にするを以てなり」（国家の危急を第一にして、個人的な恨みを後回しにするからである）と読むための返り点の付け方として正しいものはどれか。","c":["以[下]先[二]国家[一]之急而後[中]私讎[上]也","以[三]先[二]国家之急[一]而後[二]私讎[一]也","以[下]先[二]国家之急[一]而後[レ]私讎[上]也","以[下]先[二]国家之急[一]而後[中]私讎[上]也"],"a":3,"e":"「国家之急→先」を一二点で読み、次に「私讎→後→以」と返る。一二点をはさんで三か所を結ぶので上中下点を使う。一二三点と一二点に分けると、「以」が「先」だけを受けて先に読まれる。「後」にレ点では「私」からしか返れず、中点の役目を果たせない。（史記・廉頗藺相如列伝）"},{"g":"kaeriten","q":"「富貴不[レ]帰[二]故郷[一]、如[二]衣[レ]繡夜行[一]」の後半「如衣繡夜行」を読む順として正しいものはどれか。（[ ]は返り点）","c":["衣・繡・夜・行・如","繡・衣・如・夜・行","夜・行・繡・衣・如","繡・衣・夜・行・如"],"a":3,"e":"二点の付いた「如」は後に回す。まずレ点で「繡→衣」と読み、続いて「夜行」を読んで、一点の「行」から二点の「如」へ返る。「繡を衣て夜行くがごとし」。一二点の内側にあるレ点は、その場で先に片づける。「衣」を先に読むのはレ点の見落とし。（史記・項羽本紀）"},{"g":"kaeriten","q":"「歳寒、然後知[二]松柏之後[一レ]彫也」の「知松柏之後彫也」を読む順として正しいものはどれか。（[ ]は返り点）","c":["松・柏・之・後・彫・知・也","松・柏・之・彫・後・知・也","知・松・柏・之・彫・後・也","松・柏・之・彫・知・後・也"],"a":1,"e":"「知」は二点なので後に回し、「松柏之」を読む。一レ点の「後」は、まずレ点で下の「彫」から返って読み、続けて一点として二点の「知」へ返る。「松柏の彫むに後るるを知るなり」。「後」を「彫」より先に読むのは、一レ点のレ点を見落としたもの。（論語・子罕）"},{"g":"kaeriten","q":"「吾未[レ]見[二]好[レ]徳如[レ]好[レ]色者[一]也」を読む順として正しいものはどれか。（再読文字は二度書く。[ ]は返り点）","c":["吾・未・徳・好・如・色・好・者・見・未・也","吾・未・徳・好・色・好・如・者・未・見・也","吾・未・徳・好・色・好・如・者・見・未・也","吾・未・見・徳・好・色・好・如・者・未・也"],"a":2,"e":"再読文字「未」をまず「いまダ」と読む。「徳→好」、「色→好→如」とレ点で返り、一点の「者」から二点の「見」へ、最後にレ点で「未（ず）」へ返る。「吾未だ徳を好むこと色を好むがごとくする者を見ざるなり」。「如」は下の「好色」を読んでから返る。（論語・子罕）"},{"g":"kaeriten","q":"「後生可[レ]畏、焉知[二]来者之不[一レ]如[レ]今也」の後半「焉知来者之不如今也」を読む順として正しいものはどれか。（[ ]は返り点）","c":["焉・来・者・之・不・今・如・知・也","焉・知・来・者・之・今・如・不・也","焉・来・者・之・今・如・不・知・也","焉・来・者・之・今・不・如・知・也"],"a":2,"e":"「知」は二点なので後に回し、「来者之」を読む。「今→如」とレ点で返り、一レ点の「不」は、レ点で「如」から返って読んだあと、一点として二点の「知」へ返る。「焉くんぞ来者の今に如かざるを知らんや」。レ点は下の字を読んでから上へ返る。（論語・子罕）"},{"g":"kaeriten","q":"「而忘[三]越人之殺[二]而父[一]邪」（而＝おまえ）を読む順として正しいものはどれか。（[ ]は返り点）","c":["而・越・人・之・而・父・殺・忘・邪","而・越・人・之・殺・而・父・忘・邪","而・忘・越・人・之・而・父・殺・邪","而・越・人・之・而・父・忘・殺・邪"],"a":0,"e":"返り点のない「而」「越人之」を上から読み、二点の「殺」は後に回して「而父」を読む。一点の「父」から二点の「殺」、三点の「忘」と返り、最後に「邪」。「而越人の而の父を殺ししを忘れたるか」。一二三点は、一→二→三の順に下から上へ返る。（十八史略・春秋戦国）"},{"g":"kaeriten","q":"「吾欲[三]救[二]=済天下之民[一]」を読む順として正しいものはどれか。（[ ]は返り点、= は熟語を結ぶハイフン）","c":["吾・救・天・下・之・民・済・欲","吾・天・下・之・民・済・救・欲","吾・天・下・之・民・救・済・欲","吾・欲・天・下・之・民・救・済"],"a":2,"e":"ハイフンで結んだ「救済」は一語として扱い、二点は上の字「救」に付く。一点の「民」から「救済」へ返り、二字を上から続けて読んでから、三点の「欲」へ返る。「吾天下の民を救済せんと欲す」。熟語を「救」と「済」に分けたり、下の字から読んだりしない。（作例）"},{"g":"kaeriten","q":"「竪子与に謀るに足らず」と読むには「竪子不[レ]足[二]与謀[一]」と付ける。「竪子不[二]足与謀[一]」が誤りである理由として正しいものはどれか。","c":["「謀」から「不」へは三字へだてるので、三点が要るから","一二点の内側に返り点がないので、上下点にすべきだから","「足」に返り点がなく、「与謀」より先に読んでしまうから","「与」は返読文字で、下の「謀」から返って読むべきだから"],"a":2,"e":"返り点のない字は上から順に読む。「不[二]足与謀[一]」では「足→与→謀→不」の順になり、「与に謀るに足る」と読めない。「与謀→足」と一二点で返り、「足→不」は一字返りなのでレ点にする。ここの「与」は「ともニ」と読む副詞で、返って読まない。（史記・項羽本紀）"},{"g":"kaeriten","q":"「乃ち東のかた烏江を渡らんと欲す」と読むには「乃欲[三]東渡[二]烏江[一]」と付ける。「乃欲[レ]東渡[二]烏江[一]」が誤りである理由として正しいものはどれか。","c":["レ点では直下の「東」から返り、「渡」が「欲」に掛からないから","「烏江」は地名で一語なので、ハイフンで結ぶ必要があるから","「欲」は再読文字で、返り点を二つ付ける必要があるから","「東」は置き字で読まないので、返り点の字数に数えないから"],"a":0,"e":"レ点はすぐ下の一字から返る点。「欲[レ]東」では「東のかたせんと欲し」となり、「渡る」が「欲」に掛からない。「烏江→渡→欲」と、二点からさらに上へ返るので三点を使う。「欲」は再読文字ではなく、「東」も「東のかた」と読む字である。（史記・項羽本紀）"},{"g":"kaeriten","q":"「其の勢ひ俱には生きず」と読むには「其勢不[二]俱生[一]」と付ける。「其勢不[レ]俱生」が誤りである理由として正しいものはどれか。","c":["「不」は置き字なので、返り点を付けてはいけないから","一字へだてて返るときは、一レ点を使う決まりだから","「俱」からすぐ「不」へ返り、「生」を打ち消せないから","「俱生」は熟語なので、ハイフンで結ぶ必要があるから"],"a":2,"e":"「不[レ]俱生」では「俱→不→生」の順になり、「不」が「生」を打ち消せない。「俱生」の二字を読んでから「不」へ返るので一二点を使う。「不俱〜」は「両方ともには〜しない」という部分否定で、「俱には生きず」と読む。「不」は置き字ではなく返読文字。（史記・廉頗藺相如列伝）"},{"g":"kaeriten","q":"「人皆人に忍びざるの心有り」と読むには「人皆有[二]不[レ]忍[レ]人之心[一]」と付ける。「人皆有[下]不[レ]忍[レ]人之心[上]」が適切でない理由として正しいものはどれか。","c":["「心」から「有」へは一字返りなので、レ点を使うべきだから","内側にレ点しかないので、上下点でなく一二点で足りるから","「之」は置き字なので、その下に返り点は付けられないから","レ点が二つ続くときは、下のレ点を一点に変えるべきだから"],"a":1,"e":"上下点は、一二点をはさんでさらに返るときに使う。ここで「有」と「心」の間にあるのはレ点だけなので、一二点で返ればよい。返り点は、レ点→一二点→上下点の順に、内側から必要な分だけ使う。「之」は「の」と読む字で、置き字ではない。（孟子・公孫丑上）"},{"g":"kakikudashi","q":"「学而時習[レ]之、不[二]亦説[一]乎」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["学びて時に之を習ふ、亦説ばしからず乎","学びて時に之を習ふ、亦説ばしからんや","学びて時に之を習ふ、亦説ばしからずや","学び而時に之を習ふ、亦説ばしからずや"],"a":2,"e":"「不」は助動詞「ず」、文末の「乎」は助詞「や」にあたるので、どちらもひらがなに直す。接続を表す「而」は置き字で、「学びて」の「て」に読みを含め、字は書かない。「説ばしからんや」は「不」を読み落としている。「之」は代名詞なので漢字のまま。（論語・学而）"},{"g":"kakikudashi","q":"「朝聞[レ]道、夕死可矣」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["朝に道を聞かば、夕べに死すとも可なり矣","朝に道を聞かば、夕べに死すとも可なり","朝に道を聞かば、夕べに死すべし","朝に道を聞かば、夕べに可なれば死す"],"a":1,"e":"この「可」は「よろしい」の意味の述語で、「可なり」と漢字のまま書く。下から返って読む助動詞「べし」ではない（返り点が付いていない）。文末の「矣」は言い切る気持ちを添える置き字で、書かない。「可なれば死す」は上から読む順を入れ替えた誤り。（論語・里仁）"},{"g":"kakikudashi","q":"「君子之過也、如[二]日月之食[一]焉」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["君子の過ちや、日月の食に如かず","君子の過ちや、日月の食のごとし","君子の過ちや、日月の食のごとし焉","君子の過ちや、日月を食らふがごとし"],"a":1,"e":"「如」は下の「食」から返って「ごとし」と読む。助動詞にあたるのでひらがなに直す。「如かず」は上に「不」がある「不如」の形の読みで、ここには当たらない。文末の「焉」は置き字で書かない。句の途中の「也」は「や」、「之」は「の」。「食」は「日月之食（日食・月食）」という名詞で、動詞ではない。（論語・子張）"},{"g":"kakikudashi","q":"白文「見義不為、無勇也」の書き下し文として正しいものはどれか。","c":["義を見て為さざるは、勇無き也","義を見て為さ不るは、勇無きなり","義を見て為さざるは、勇無きなり","義を見て為すは、勇無きなり"],"a":2,"e":"「不」は助動詞「ず」、「也」は断定の助動詞「なり」にあたるので、ひらがなに直す。「見」は下に名詞「義」が来る動詞なので漢字のまま（受身の「る・らる」と読むのは下に動詞が来るとき）。「無」も形容詞なので漢字で書く。「為すは」は「不」の読み落とし。（論語・為政）"},{"g":"kakikudashi","q":"「学而不[レ]思則罔、思而不[レ]学則殆」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["学びて思は不れば則ち罔し、思ひて学ば不れば則ち殆し","学び而思はざれば則ち罔し、思ひ而学ばざれば則ち殆し","学びて思へば則ち罔からず、思ひて学べば則ち殆からず","学びて思はざれば則ち罔し、思ひて学ばざれば則ち殆し"],"a":3,"e":"「不」は助動詞「ず」なのでひらがな。ここは下の「則」に続くので「ざれば」と読む。「而」は置き字で、「学びて」「思ひて」の「て」に含めて字は書かない。「不」はレ点ですぐ下の動詞だけを打ち消すので、文末の形容詞を打ち消す読みは誤り。（論語・為政）"},{"g":"kakikudashi","q":"「今也則亡、未[レ]聞[二]好[レ]学者[一]也」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["今や則ち亡し、未だ学を好む者を聞くなり","今や則ち亡し、未だ学を好む者を聞かざるなり","今や則ち亡し、未だ好んで学ぶ者を聞かざるなり","今や則ち亡し、未だ学を好む者を聞かざる也"],"a":1,"e":"再読文字「未」は、一度目を漢字で「未だ」、二度目をひらがなで「ず」と書く。ここは下の「也（なり）」に続くので「ざる」。「聞くなり」は二度目の読み落とし。「好[レ]学」はレ点で「学を好む」と返る。「今也」の「也」は「や」、文末の「也」は「なり」。（論語・雍也）"},{"g":"kakikudashi","q":"「馬無[レ]故亡而入[レ]胡」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["馬故無くして亡げて胡に入る","馬故無くして亡げ而胡に入る","馬故に亡ぐること無くして胡に入る","馬故無くして胡に入りて亡ぐ"],"a":0,"e":"「無」はレ点ですぐ下の「故」から返るので「故無くして（理由もなく）」。「亡ぐること無く」は「無」が「亡」まで受けると取った誤り。「而」は置き字で、「亡げて」の「て」に含めて字は書かない。返り点のない「亡」は、「入胡」より先に読む。（淮南子・人間訓）"},{"g":"kakikudashi","q":"「青取[二]之於藍[一]、而青[二]於藍[一]」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["青は之を藍より取りて、藍に於いて青し","青は之を藍より取り而、藍よりも青し","藍は之を青より取りて、藍よりも青し","青は之を藍より取りて、藍よりも青し"],"a":3,"e":"「於」は置き字で書かず、下の語の送り仮名に働きを移す。前の「於藍」は起点で「藍より」、後の「於藍」は形容詞「青」の下にあるので比較で「藍よりも」。「而」も置き字。主語は文頭の「青」で、「藍」は「於」の下にあるので主語にならない。（荀子・勧学）"},{"g":"kakikudashi","q":"「与[二]朋友[一]交而不[レ]信乎」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["朋友与交はりて信ならざるか","朋友と交はりて信ならざる乎","朋友に与へて交はりて信ならざるか","朋友と交はりて信ならざるか"],"a":3,"e":"「与」は下から返って「と」と読む助詞にあたるので、ひらがなに直す。「あたふ」と読む動詞ではない。文末の「乎」も疑問の助詞「か」なのでひらがな。「不」は「ず」で、「か」に続くので「ざる」。「而」は置き字で書かない。（論語・学而）"},{"g":"kakikudashi","q":"白文「尽信書、則不如無書」の書き下し文として正しいものはどれか。","c":["尽く書を信ずれば、則ち書無きに如かず","尽く書を信ずれば、則ち書無きに如か不","尽く書を信ずれば、則ち書に如くは無し","尽く書を信ずれば、則ち書無きがごとくならず"],"a":0,"e":"「不如Ａ」は「Ａに如かず（Ａには及ばない）」と読む比較の形。「書→無→如→不」と下から一字ずつ返る。「不」は助動詞なのでひらがな。この「如」は「及ぶ」意味の動詞なので漢字で「如く」と書き、助動詞「ごとし」にはしない。「如くは無し」は「莫如」の読み。（孟子・尽心下）"},{"g":"kakikudashi","q":"白文「王之不王、不為也、非不能也」の書き下し文として正しいものはどれか。","c":["王の王たらざるは、為さざるなり、能はざるなり","王の王たらざるは、為さざるなり、能はざるに非ざるなり","王之王たらざるは、為さざるなり、能はざるに非ざるなり","王の王たらざるは、為すに非ざるなり、能はざるなり"],"a":1,"e":"「非不能」は「能はざるに非ず」と、下の「不」から上の「非」へ返って二つとも読む。「非」を落とすと意味が反対になる。「之」は「の」と読む助詞なのでひらがなに直す。「非」を前の「為」に掛けるのは、字の位置を取り違えた読み。（孟子・梁恵王上）"},{"g":"kakikudashi","q":"「民之帰[レ]仁也、猶[二]水之就[一レ]下」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["民の仁に帰するや、猶ほ水の下きに就く","民の仁に帰するや、猶ほ水の下きに就くがごとし","民の仁に帰するや、猶ほ水之下きに就くがごとし","民の仁に帰するや、猶ほ下きの水に就くがごとし"],"a":1,"e":"再読文字「猶」は、一度目を漢字で「猶ほ」、二度目をひらがなで「ごとし」と書く。二度目を落とさない。「就」は一レ点で、「下→就」と返ってから「猶」へ返るので「下きに就く」。「之」は「の」でひらがな。句の途中の「也」は「や」と読む。（孟子・離婁上）"},{"g":"kakikudashi","q":"「一人蛇先成、引[レ]酒且[レ]飲[レ]之」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["一人の蛇先づ成り、酒を引きて且に之を飲む","一人の蛇先づ成り、酒を引きて且に之を飲むべし","一人の蛇先づ成り、酒を引きて且に之を飲まんとす","一人の蛇先づ成り、酒を引きて且つ之を飲まんとす"],"a":2,"e":"「且」は下から返るレ点があるので再読文字。「まさニ〜ントす」と二度読み、一度目は漢字で「且に」、二度目はひらがなで「んとす」と書く。「飲む」で止めると二度目が落ちる。「べし」は「当・応」の読み。「且つ」は再読しないときの読み。（戦国策・斉策）"},{"g":"kakikudashi","q":"「今子食[レ]我、是逆[二]天帝命[一]也」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["今子我を食らはば、是れ天帝の命に逆らふ也","今我子を食らはば、是れ天帝の命に逆らふなり","今子我を食らはば、是れ天帝に逆らふ命なり","今子我を食らはば、是れ天帝の命に逆らふなり"],"a":3,"e":"「食[レ]我」はレ点で「我を食らふ」。上にある「子」が主語になる。「逆」は二点で、一点の「命」まで読んでから返るので「天帝の命に逆らふ」。文末の「也」は断定の助動詞「なり」にあたるので、ひらがなに直す。（戦国策・楚策）"},{"g":"kakikudashi","q":"「吾矛之利、於[レ]物無[レ]不[レ]陥也」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["吾が矛の利きこと、物に於いて陥さざる無き也","吾が矛の利きこと、物に於いて陥さざる無きなり","吾が矛の利きこと、物に於いて陥す無きなり","吾が矛之利きこと、物に於いて陥さざる無きなり"],"a":1,"e":"「無不〜」は「〜ざる無し」と二つとも読む二重否定。「不」を落とすと意味が反対になる。「之」は「の」、「也」は「なり」でひらがな。この「於」は返り点が付き、「於いて」と読む字なので書く（返り点がなく読まないときが置き字）。（韓非子・難一）"},{"g":"kakikudashi","q":"「兎不[レ]可[二]復得[一]、而身為[二]宋国笑[一]」の書き下し文として正しいものはどれか。（[ ]は返り点。助詞・助動詞にあたる字はひらがなで書く）","c":["兎復た得可からずして、身は宋国の笑ひと為れり","兎復た得べからずして、身は宋国の為に笑ふ","兎復た得べくして、身は宋国の笑ひと為れり","兎復た得べからずして、身は宋国の笑ひと為れり"],"a":3,"e":"「可」は助動詞「べし」、「不」は「ず」にあたるので、どちらもひらがなに直す。「為」は二点で、「宋国笑」の三字から返るので「宋国の笑ひと為る」。「為に」と読むなら、下の「笑」より先に読むことになる。文頭の「而」は置き字。（韓非子・五蠹）"},{"g":"kakikudashi","q":"白文「寧為鶏口、無為牛後」の書き下し文として正しいものはどれか。","c":["寧ろ鶏口と為るとも、牛後と為る無し","寧んぞ鶏口と為らん、牛後と為る無かれ","寧ろ鶏口の為にすとも、牛後の為にする無かれ","寧ろ鶏口と為るとも、牛後と為る無かれ"],"a":3,"e":"「寧Ａ、無Ｂ」は「寧ろＡすとも、Ｂする無かれ」と読む選択の形。「無」は禁止で「無かれ」。「寧んぞ」は反語の読みで、ここには合わない。「為」は「鶏口・牛後」から返って「〜と為る」と読む動詞で、「ために」ではない。（史記・蘇秦列伝）"},{"g":"kakikudashi","q":"「秦王使[三]使者告[二]趙王[一]」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["秦王使者をして趙王に告げ使む","秦王使者を使ひて趙王に告ぐ","秦王使者をして趙王に告げしむ","秦王使者に趙王をして告げしむ"],"a":2,"e":"「使ＡＢ」は「ＡをしてＢせしむ」。三点の「使」は使役の助動詞「しむ」にあたるので、ひらがなに直す。すぐ下の「使者」が動作をする人で、「をして」と送る。「趙王」は「告」の相手。上の「使」と熟語「使者」の「使」を混同しない。（史記・廉頗藺相如列伝）"},{"g":"kakikudashi","q":"「相如雖[レ]駑、独畏[二]廉将軍[一]哉」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["相如駑なりと雖も、独り廉将軍を畏れんや","相如駑なりと雖も、独り廉将軍を畏れん哉","相如駑なりと雖も、独り廉将軍を畏れざらんや","相如駑なりと雖も、独り廉将軍に畏れられんや"],"a":0,"e":"「独〜哉」は「独り〜んや」と読む反語。文末の「哉」は助詞「や」にあたるので、ひらがなに直す。本文に「不」はないので「畏れざらんや」とは読めない。「畏」は二点で「廉将軍」から返り、「廉将軍を畏る」。受身を表す字もない。（史記・廉頗藺相如列伝）"},{"g":"kakikudashi","q":"「仁者必有[レ]勇、勇者不[二]必有[一レ]仁」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["仁者は必ず勇有り、勇者は必ず仁有らず","仁者は必ず勇有り、勇者は必ずしも仁有ら不","仁者は必ず勇有り、勇者は必ずしも仁有らず","仁者は必ずしも勇有らず、勇者は必ず仁有り"],"a":2,"e":"「不必〜」は「必ずしも〜ず」と読む部分否定。「不」が「必」の上にあるときは「しも」を送る。「必ず〜ず」は「必不」の語順のときの読み。「不」は助動詞なのでひらがな。「不」があるのは後半で、前半には打消の字がない。（論語・憲問）"},{"g":"kakikudashi","q":"「縦彼不[レ]言、籍独不[レ]愧[二]於心[一]乎」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["縦ひ彼言はずとも、籍独り心に愧ぢざらんや","縦ひ彼言はずとも、籍独り心に愧ぢざらん乎","縦ひ彼言はずとも、籍独り心に愧ぢんや","縦ひ彼言はずとも、籍独り心に愧ぢざるのみ"],"a":0,"e":"「於」は置き字で書かず、「心に」の「に」に働きを移す。文末の「乎」は助詞「や」でひらがな。「独〜乎」は反語で「独り〜んや」。「不」を落とすと「恥じたりしない」と意味が反対になる。「のみ」は限定の「独」の読みで、文末の「乎」と合わない。（史記・項羽本紀）"},{"g":"kakikudashi","q":"「縦江東父兄憐而王[レ]我、我何面目見[レ]之」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["縦ひ江東の父兄憐れみて我王たりとも、我何の面目ありて之に見えん","縦ひ江東の父兄憐れみて我を王とすとも、我何の面目ありて之に見られん","縦ひ江東の父兄憐れみ而我を王とすとも、我何の面目ありて之に見えん","縦ひ江東の父兄憐れみて我を王とすとも、我何の面目ありて之に見えん"],"a":3,"e":"「王[レ]我」はレ点で「我を王とす」。「我王たり」は上から読んだ誤り。「見[レ]之」は「之に見ゆ（会う）」と読む動詞で、漢字のまま。受身の「る・らる」と読むのは、下に動詞が来るとき。「而」は置き字で、「憐れみて」の「て」に含める。（史記・項羽本紀）"},{"g":"kakikudashi","q":"「臣死且不[レ]避、卮酒安足[レ]辞」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["臣死すら且つ避けず、卮酒安くんぞ辞するに足らん","臣死すら且つ避け不、卮酒安くんぞ辞するに足らん","臣死すら且に避けざらんとす、卮酒安くんぞ辞するに足らん","臣死すら且つ避けず、卮酒安くにか辞するに足る"],"a":0,"e":"「Ａ且Ｂ、安Ｃ」は「Ａすら且つＢ、安くんぞＣせん」と読む抑揚の形。この「且」は返り点がなく、「且つ」と一度だけ読む（再読文字ではない）。「不」はひらがなで「ず」。「安」は反語の「安くんぞ」で、場所を問う「安くにか」ではない。（史記・項羽本紀）"},{"g":"kakikudashi","q":"「風蕭蕭兮易水寒、壮士一去兮不[二]復還[一]」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["風蕭蕭として易水寒く、壮士一たび去りて復た還らず","風蕭蕭として兮易水寒く、壮士一たび去りて兮復た還らず","風蕭蕭として易水寒く、壮士一たび去りて復た還る","風蕭蕭として易水寒く、壮士一たび去りて未だ復た還らず"],"a":0,"e":"「兮」は調子を整える置き字で、書き下し文には書かない。「不[二]復還[一]」は「復た還らず（二度とは帰らない）」。「不」はひらがなで「ず」とし、読み落とさない。「未だ〜ず」は再読文字「未」の読みで、本文に「未」の字はない。（史記・刺客列伝）"},{"g":"kakikudashi","q":"「己欲[レ]立而立[レ]人、己欲[レ]達而達[レ]人」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["己立たんと欲し而人を立て、己達せんと欲し而人を達す","己立たんと欲して人を立て、己達せんと欲して人を達す","己人を立てんと欲して立ち、己人を達せんと欲して達す","己立ちて人を立てんと欲し、己達して人を達せんと欲す"],"a":1,"e":"「欲」はレ点で、すぐ下の「立」「達」だけから返るので「立たんと欲して」。「人」は二つ目の「立」「達」にレ点で返る。「欲」を文末で読むのは、返る範囲を取り違えた誤り。「而」は置き字で、「欲して」の「て」に含めて字は書かない。（論語・雍也）"},{"g":"kakikudashi","q":"「山有[二]小口[一]、髣髴若[レ]有[レ]光」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["山に小口有り、髣髴として有る光のごとし","山に小口有り、髣髴として光有るがごとし","山に小口有り、髣髴として若し光有らば","小口に山有り、髣髴として光有るがごとし"],"a":1,"e":"「若[レ]有[レ]光」はレ点が二つ続くので、下から「光→有→若」の順に読んで「光有るがごとし」。「有る光の」は「有」を先に読んだ順の誤り。「若」は「ごとし」と読む助動詞にあたるのでひらがなに直す。仮定の「若し」は句の初めにあって返らない。上の「山」は場所を表し、「山に小口有り」と読む。（陶淵明「桃花源記」）"},{"g":"kakikudashi","q":"「政者正也。子帥以[レ]正、孰敢不[レ]正」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["政者正なり。子帥ゐるに正を以てせば、孰か敢へて正しからざらん","政は正なり。子帥ゐるに正を以てせば、孰か敢へて正しからん","政は正なり。子帥ゐるに正を以てせば、孰か敢へて正しからず","政は正なり。子帥ゐるに正を以てせば、孰か敢へて正しからざらん"],"a":3,"e":"主題を示す「者」は助詞「は」にあたるので、ひらがなに直す。「也」も「なり」。「孰敢不〜」は「孰か敢へて〜ざらん」と読む反語で、「不」を読み落とさず、文末は推量「ん」で結ぶ。「正しからず」で言い切ると反語にならない。（論語・顔淵）"},{"g":"kakikudashi","q":"白文「信而見疑、忠而被謗、能無怨乎」の書き下し文として正しいものはどれか。","c":["信にして疑はれ、忠にして謗らる、能く怨むこと無からんや","信にして疑は見、忠にして謗ら被、能く怨むこと無からんや","信にして疑ひ、忠にして謗る、能く怨むこと無からんや","信にして疑はれ、忠にして謗らる、能く怨むこと無からん乎"],"a":0,"e":"動詞の上にある「見」「被」は受身の助動詞「る・らる」にあたるので、ひらがなに直す。受身を落とすと、疑う側・そしる側になってしまう。文末の「乎」は助詞「や」でひらがな。「而」は置き字で、「信にして」の「して」に含める。（史記・屈原賈生列伝）"},{"g":"kakikudashi","q":"「自[レ]古皆有[レ]死、民無[レ]信不[レ]立」の書き下し文として正しいものはどれか。（[ ]は返り点。助詞・助動詞にあたる字はひらがなで書く）","c":["古自り皆死有り、民信無くんば立たず","古より皆死有り、民信無くんば立た不","古より皆死有り、民信無くんば立たず","古より皆死有り、民信ぜずんば立つ無し"],"a":2,"e":"「自」は下から返って「より」と読む助詞にあたるので、ひらがなに直す。「不」も「ず」でひらがな。「無[レ]信」は「信無し」、「不[レ]立」は「立たず」と、それぞれすぐ下の字から返る。「信ぜず」「立つ無し」は「無」と「不」を入れ替えた読み。（論語・顔淵）"},{"g":"kakikudashi","q":"「乃不[レ]知[レ]有[レ]漢、無[レ]論[二]魏晋[一]」の書き下し文として正しいものはどれか。（[ ]は返り点）","c":["乃ち漢有るを知ら不、魏晋に論無し","乃ち漢を知る有らず、魏晋に論無し","乃ち漢有るを知らず、魏晋に論無し","乃ち漢有るを知らず、魏晋を論ずる無かれ"],"a":2,"e":"前半は「漢→有→知→不」とレ点で一字ずつ返り、「漢有るを知らず」。「不」はひらがなで「ず」。「漢を知る有らず」は返る順の取り違え。「無論」は「論無し（言うまでもない）」と読み、禁止の「無かれ」ではない。（陶淵明「桃花源記」）"},{"g":"kanshi","q":"次の詩の形式はどれか。「春眠不覚暁／処処聞啼鳥／夜来風雨声／花落知多少」","c":["七言絶句","五言律詩","五言絶句","五言古詩"],"a":2,"e":"一句が五字（五言）で、全部で四句なので五言絶句。四句なら絶句、八句なら律詩と、句の数で分ける。「五言律詩」は句数の、「七言絶句」は字数の数え違い。古詩は句数に決まりのない古い形である。（孟浩然「春暁」）"},{"g":"kanshi","q":"次の詩の形式はどれか。「日高睡足猶慵起／小閣重衾不怕寒／遺愛寺鐘欹枕聴／香炉峰雪撥簾看／匡廬便是逃名地／司馬仍為送老官／心泰身寧是帰処／故郷何独在長安」","c":["七言絶句","五言律詩","七言古詩","七言律詩"],"a":3,"e":"一句が七字（七言）で、全部で八句なので七言律詩。八句で、第三・四句と第五・六句が対句になっているのが律詩の目印。絶句は四句。古詩は句数が自由で、対句の位置にも決まりがない。（白居易「香炉峰下、新たに山居を卜し、草堂初めて成り、偶東壁に題す」）"},{"g":"kanshi","q":"絶句と律詩の違いの説明として正しいものはどれか。","c":["絶句は四句、律詩は八句から成る","絶句は五言、律詩は七言で作る","絶句は押韻し、律詩は押韻しない","絶句は唐代、律詩は宋代の形である"],"a":0,"e":"絶句と律詩は句の数で分ける。四句が絶句、八句が律詩。どちらにも五言と七言があり、どちらも押韻する。ともに唐代に形が整った近体詩である。一句の字数（五言・七言）と句数（絶句・律詩）を別々に数えて、「五言絶句」のように組み合わせて呼ぶ。"},{"g":"kanshi","q":"柳宗元「江雪」（千山鳥飛絶／万径人蹤滅／孤舟蓑笠翁／独釣寒江雪）と同じ形式の詩はどれか。","c":["李白「早発白帝城」","杜甫「春望」","李白「静夜思」","杜甫「登高」"],"a":2,"e":"「江雪」は一句五字・四句の五言絶句。「静夜思」（牀前看月光…）も五言絶句である。「早発白帝城」は七言絶句、「春望」は五言律詩、「登高」は七言律詩。形式は、一句の字数と句の数を数えれば決まる。"},{"g":"kanshi","q":"次のうち、近体詩に含まれないものはどれか。","c":["五言絶句","七言絶句","七言律詩","五言古詩"],"a":3,"e":"唐代に形が整った絶句と律詩を近体詩といい、句数・字数・押韻・平仄のきまりが厳しい。それより前からある自由な形が古体詩（古詩）で、句数に決まりがない。「五言」「七言」は一句の字数を言うだけで、近体詩か古体詩かの区別ではない。"},{"g":"kanshi","q":"七言絶句で、原則として韻を踏む句をすべて挙げたものはどれか。","c":["第二句・第四句の末","第一句・第二句・第四句の末","第一句・第三句の末","第三句・第四句の末"],"a":1,"e":"七言詩は、第一句の末と偶数句の末で韻を踏むのが原則。七言絶句なら第一・二・四句の末になる。第二・四句だけでは第一句が抜ける。偶数句の末だけで踏むのは五言詩の原則。転句（第三句）の末は韻を踏まない。原則から外れて、七言で第一句が踏まない詩や、五言で第一句も踏む詩もある。"},{"g":"kanshi","q":"五言律詩で、原則として韻を踏む句はどれか。","c":["第二・四・六・八句の末","第一・二・四・六・八句の末","第三・四・五・六句の末","第一・三・五・七句の末"],"a":0,"e":"五言詩は偶数句の末で韻を踏む。律詩は八句なので、第二・四・六・八句の末。第一句も踏むのは七言詩の原則である。第三〜六句は対句にする場所（頷聯・頸聯）で、押韻の位置とは別のきまり。杜甫「春望」では「深・心・金・簪」が韻字。"},{"g":"kanshi","q":"次の詩の空欄に入る字はどれか。「渭城朝雨浥軽塵／客舎青青柳色[　]／勧君更尽一杯酒／西出陽関無故人」（「送元二使安西」）","c":["青","緑","新","濃"],"a":2,"e":"七言絶句なので、第一・二・四句の末で韻を踏む。第一句末「塵（ジン）」、第四句末「人（ジン）」と同じ響きの「新（シン）」が入る。「青（セイ）」「緑（リョク）」「濃（ノウ）」は意味は通りそうでも韻が合わない。空欄が偶数句の末なら、まず韻で候補をしぼる。（王維）"},{"g":"kanshi","q":"次の詩の空欄に入る字はどれか。「朝辞白帝彩雲間／千里江陵一日[　]／両岸猿声啼不住／軽舟已過万重山」（「早発白帝城」）","c":["帰","還","行","程"],"a":1,"e":"七言絶句なので、第一・二・四句の末で韻を踏む。第一句末「間（カン）」、第四句末「山（サン）」と同じ響きの「還（カン）」が入る。「帰（キ）」は意味が近いが韻が合わない。「行（コウ）」「程（テイ）」も同じ。意味の近い字で迷ったら、韻で決める。（李白）"},{"g":"kanshi","q":"次の詩の空欄に入る字はどれか。「遠上寒山石径斜／白雲生処有人[　]／停車坐愛楓林晩／霜葉紅於二月花」（「山行」）","c":["煙","声","影","家"],"a":3,"e":"七言絶句なので、第一・二・四句の末で韻を踏む。第一句末「斜（シャ）」、第四句末「花（カ）」と同じ響きの「家（カ）」が入る。「煙（エン）」「声（セイ）」「影（エイ）」は、白雲の湧くあたりの景として意味は通りそうでも、韻が合わない。（杜牧）"},{"g":"kanshi","q":"次の詩の空欄に入る字はどれか。「葡萄美酒夜光杯／欲飲琵琶馬上催／酔臥沙場君莫笑／古来征戦幾人[　]」（「涼州詞」）","c":["回","還","帰","生"],"a":0,"e":"七言絶句なので、第一・二・四句の末で韻を踏む。第一句末「杯（ハイ）」、第二句末「催（サイ）」と同じ響きの「回（カイ）」が入る。「還（カン）」「帰（キ）」は同じ「かえる」の意味だが韻が合わない。「生（セイ）」も合わない。（王翰）"},{"g":"kanshi","q":"次の詩で、句末の字のうち韻を踏んでいないものはどれか。「牀前看月光／疑是地上霜／挙頭望山月／低頭思故郷」（李白「静夜思」）","c":["光","霜","月","郷"],"a":2,"e":"「光（コウ）・霜（ソウ）・郷（キョウ）」が同じ響きで韻を踏み、第三句末の「月（ゲツ）」だけが踏まない。五言詩は偶数句の末で踏むのが原則だが、この詩のように第一句の末も踏むことがある。絶句の第三句（転句）の末は、韻を踏まない。"},{"g":"kanshi","q":"次の詩で、韻を踏んでいる字をすべて挙げたものはどれか。「江碧鳥逾白／山青花欲然／今春看又過／何日是帰年」（杜甫「絶句」）","c":["白・然・年","白・過","過・年","然・年"],"a":3,"e":"五言絶句は偶数句の末で韻を踏むので、第二句末「然（ゼン）」と第四句末「年（ネン）」。第一句末の「白（ハク）」、第三句末の「過（カ）」は響きが違い、韻を踏まない。韻字は音読みして、終わりの響きがそろうかどうかで確かめる。"},{"g":"kanshi","q":"律詩で、必ず対句にするきまりになっているのはどれか。","c":["首聯と頷聯","頸聯と尾聯","頷聯と頸聯","首聯と尾聯"],"a":2,"e":"律詩は二句ずつをひとまとまり（聯）とし、第三・四句の頷聯と、第五・六句の頸聯を必ず対句にする。初めの首聯と終わりの尾聯は、対句にしなくてよい（杜甫「登高」のように全部を対句にした詩もある）。対句は真ん中の二つの聯、と覚える。"},{"g":"kanshi","q":"杜甫「春望」（五言律詩）の第三句「感時花濺涙」と対句になっている句はどれか。","c":["恨別鳥驚心","城春草木深","烽火連三月","白頭掻更短"],"a":0,"e":"律詩の第三句は第四句と対句になる（頷聯）。「感時」と「恨別」、「花」と「鳥」、「濺涙」と「驚心」が、語の働きも組み立てもそろって向き合っている。対句は隣り合う奇数句と偶数句の組で作り、離れた句どうしでは作らない。"},{"g":"kanshi","q":"「無辺落木蕭蕭下／不尽長江滾滾来」（杜甫「登高」の頷聯）で、上の句の「落木」と対になっている語はどれか。","c":["長江","不尽","滾滾","無辺"],"a":0,"e":"対句は、同じ位置にある語どうしが対になる。「無辺」と「不尽」、「落木」と「長江」、「蕭蕭」と「滾滾」、「下」と「来」。「落木」は三・四字目の名詞なので、下の句の三・四字目の名詞「長江」と対になる。「無辺」は同じ句の中の語。"},{"g":"kanshi","q":"次の詩で、対句になっている二句はどれか。「千山鳥飛絶／万径人蹤滅／孤舟蓑笠翁／独釣寒江雪」（柳宗元「江雪」）","c":["承句と転句","起句と承句","転句と結句","起句と結句"],"a":1,"e":"「千山」と「万径」、「鳥飛」と「人蹤」、「絶」と「滅」が向き合うので、起句と承句が対句。絶句に対句のきまりはないが、このように前半を対句にする詩がある。対句は隣り合う二句で作るもので、承句と転句、起句と結句のような組にはならない。"},{"g":"kanshi","q":"次の詩は、起句と承句が対句になっている。空欄に入る字はどれか。「白日依山尽／[　]河入海流／欲窮千里目／更上一層楼」（王之渙「登鸛鵲楼」）","c":["長","大","黄","江"],"a":2,"e":"対句では、同じ位置の語が同じ種類の語になる。起句の初めの「白日」は色を表す字＋名詞なので、承句も色を表す「黄」が入って「黄河」となる。「長河」「大河」「江河」は意味は通りそうでも、色を表す字でないので「白」と対にならない。対句の空欄は、対になる字の種類で決める。"},{"g":"kanshi","q":"律詩の第三句と第四句をまとめて何というか。","c":["首聯","頸聯","尾聯","頷聯"],"a":3,"e":"律詩は二句ずつを聯と呼び、順に首聯（第一・二句）、頷聯（第三・四句）、頸聯（第五・六句）、尾聯（第七・八句）という。頷は「あご」、頸は「くび」で、体の上から下への順。頷聯と頸聯は対句にする。"},{"g":"kanshi","q":"次の四つは、ある七言律詩の聯である。頸聯にあたるのはどれか。","c":["匡廬便是逃名地／司馬仍為送老官","日高睡足猶慵起／小閣重衾不怕寒","遺愛寺鐘欹枕聴／香炉峰雪撥簾看","心泰身寧是帰処／故郷何独在長安"],"a":0,"e":"頸聯は第五・六句。「匡廬」と「司馬」、「便是」と「仍為」、「逃名地」と「送老官」が対になっている。「遺愛寺鐘…／香炉峰雪…」は第三・四句の頷聯で、これも対句。「日高…」で始まる二句が首聯、「…在長安」で終わる二句が尾聯である。（白居易「香炉峰下…」の詩）"},{"g":"kanshi","q":"律詩の四つの聯を、初めから順に並べたものはどれか。","c":["首聯→頸聯→頷聯→尾聯","頷聯→首聯→頸聯→尾聯","首聯→頷聯→頸聯→尾聯","首聯→頷聯→尾聯→頸聯"],"a":2,"e":"首（あたま）→頷（あご）→頸（くび）→尾（お）と、体の上から下へ並ぶ。頷聯は第三・四句、頸聯は第五・六句で、この二つを対句にする。頷と頸の順を入れ替えやすいので、「あごの下にくび」と覚える。"},{"g":"kanshi","q":"絶句の四句のうち、それまでの場面や視点を変える働きをする第三句を何というか。","c":["起句","承句","結句","転句"],"a":3,"e":"絶句は起句（歌い起こす）・承句（受けて広げる）・転句（場面や視点を転じる）・結句（まとめて思いを示す）の四句で組み立てる。第三句が転句。主題は転句と結句に出ることが多いので、転句で何が変わったかを確かめる。"},{"g":"kanshi","q":"孟浩然「春暁」（春眠不覚暁／処処聞啼鳥／夜来風雨声／花落知多少）の転句はどれか。","c":["春眠不覚暁","夜来風雨声","処処聞啼鳥","花落知多少"],"a":1,"e":"転句は第三句。朝の寝床で鳥の声を聞く今の場面（起句・承句）から、「夜来風雨声」で昨夜の風雨の記憶へと転じ、結句「花落知多少」で散った花への思いにまとめる。起句は第一句、承句は第二句、結句は第四句である。"},{"g":"kanshi","q":"李白「黄鶴楼送孟浩然之広陵」（故人西辞黄鶴楼／煙花三月下揚州／孤帆遠影碧空尽／唯見長江天際流）で、友の旅立ちを述べる前半から、遠ざかる舟へと目を転じる句と、その呼び名の組み合わせはどれか。","c":["承句「煙花三月下揚州」","転句「孤帆遠影碧空尽」","結句「唯見長江天際流」","起句「故人西辞黄鶴楼」"],"a":1,"e":"第三句が転句。起句・承句で友が黄鶴楼を発って揚州へ下ることを述べ、転句で青空に消えていく一つの帆へ目を移し、結句で残された長江の流れを見つめて別れの思いを示す。舟の姿を詠むのは「孤帆遠影」の句である。"},{"g":"kanshi","q":"五言の句「国破山河在」（杜甫「春望」）の、意味の切れ目として正しいものはどれか。","c":["国破｜山河在","国｜破山河在","国破山｜河在","国破山河｜在"],"a":0,"e":"五言の句は、上二字・下三字に切れる（二・三）。「国破れて｜山河在り」。五言の句は、まず二字目の後で切って読むと、主語と述語、対句の組み立てが見えやすい。三字目の後で切ると「山河」という語が割れてしまう。"},{"g":"kanshi","q":"七言の句「朝辞白帝彩雲間」（李白「早発白帝城」）を、七言の句のリズムの原則に合わせて切ったものはどれか。","c":["朝辞｜白帝｜彩雲間","朝辞白｜帝彩｜雲間","朝｜辞白帝｜彩雲間","朝辞｜白帝彩｜雲間"],"a":0,"e":"七言の句は、二字・二字・三字（大きくは上四字・下三字）に切って読むのが原則。「朝に辞す｜白帝｜彩雲の間」。意味だけなら「朝｜辞白帝」とも取れるが、リズムの原則では上四字を二字ずつに切る。下三字「彩雲間」をひとまとまりに取るのが決め手。「白帝」（地名）や「彩雲」を途中で割る切り方は、語が壊れるので誤り。"},{"g":"kanshi","q":"「詩聖」と呼ばれる盛唐の詩人はだれか。","c":["李白","王維","白居易","杜甫"],"a":3,"e":"杜甫は「詩聖」。戦乱の世や民の苦しみ、望郷を誠実に詠み、律詩にすぐれた（「春望」「登高」）。同じ盛唐の李白は「詩仙」で、酒や月を自在な想像で詠み、絶句にすぐれた。王維は「詩仏」。白居易は中唐の詩人で、字を楽天という。"},{"g":"kanshi","q":"「詩仏」と呼ばれ、自然の静けさを詠んだ盛唐の詩人はだれか。","c":["孟浩然","柳宗元","王維","李白"],"a":2,"e":"王維は仏教を深く信じ、「詩仏」と呼ばれる。「鹿柴」「送元二使安西」の作者で、画にもすぐれた。孟浩然（「春暁」）も盛唐の自然詩人で、王維と並べて「王孟」というが、「詩仏」は王維の呼び名。柳宗元（「江雪」）は中唐、李白は「詩仙」。"},{"g":"kanshi","q":"詩文集が平安時代の日本で広く読まれ、『枕草子』などにも引かれる中唐の詩人はだれか。","c":["杜牧","白居易","蘇軾","杜甫"],"a":1,"e":"白居易（字は楽天）は中唐の詩人。平易な言葉で詠み、「長恨歌」や「香炉峰下…」の詩で知られる。詩文集『白氏文集』は平安貴族に愛読され、『枕草子』の「香炉峰の雪」の段のもとになった。杜牧は晩唐、杜甫は盛唐、蘇軾は宋の人。"},{"g":"kanshi","q":"次のうち、唐代の詩人でないのはだれか。","c":["杜牧","柳宗元","王之渙","蘇軾"],"a":3,"e":"蘇軾（蘇東坡）は北宋の詩人・文章家で、唐より後の時代の人。杜牧（「山行」「江南春」）は晩唐、柳宗元（「江雪」）は中唐、王之渙（「登鸛鵲楼」）は盛唐の詩人。唐詩は、初唐・盛唐・中唐・晩唐の四期に分けて覚える。"},{"g":"koji","q":"「蛇足」の意味として最も適当なものはどれか。","c":["よけいな付け足しをして、かえって駄目にすること","最後の大事な仕上げを欠いて、全体が生きないこと","手助けのつもりでしたことが、かえって害になること","古いやり方にこだわって、少しも進歩がないこと"],"a":0,"e":"蛇の絵を先に描き上げた者が足まで描き足し、「蛇に足はない」と言われて酒を飲みそこねた話（戦国策）から。仕上げを欠くのは「画竜点睛を欠く」、手助けが害になるのは「助長」、古いやり方にこだわるのは「守株」。どれも失敗の話だが、原因が違う。"},{"g":"koji","q":"「五十歩百歩」の意味として最も適当なものはどれか。","c":["目先の違いにとらわれて、結果が同じだと気づかないこと","少しの違いはあっても、本質は同じであること","大きな集団の末にいるより、小さな集団の長がよいこと","少しの差が積み重なって、やがて大きな違いになること"],"a":1,"e":"戦場で五十歩逃げた兵が百歩逃げた兵を笑っても、逃げたことは同じだ、という孟子のたとえから。「朝三暮四」は、同じなのに目先の違いにだまされる話で、向きが違う。「差が大きくなる」と取るのは反対の意味。集団の長がよいというのは「鶏口牛後」。"},{"g":"koji","q":"「助長」のもとになった話はどれか。","c":["宋の人が、切り株に当たって死んだウサギを得て、また株を見張り続けた","楚の人が、舟から落とした剣の位置を舟べりに刻み、あとで水中を探した","宋の人が、苗の伸びが遅いのを心配して引っぱり、枯らしてしまった","杞の人が、天が落ちてこないかと心配して、寝ることも食べることもやめた"],"a":2,"e":"『孟子』公孫丑上の話。苗を「助けて長ぜしめた」つもりが、枯らしてしまった。切り株を見張るのは「守株」（韓非子）、舟べりに刻むのは「刻舟求剣」、天を心配するのは「杞憂」（列子）。愚かな人の話は互いに似ているので、何をしたかで区別する。"},{"g":"koji","q":"「矛盾」「守株」「逆鱗」は、いずれも同じ書物の話から出た語である。その書物はどれか。","c":["孟子","戦国策","荘子","韓非子"],"a":3,"e":"三つとも『韓非子』（矛盾＝難一、守株＝五蠹、逆鱗＝説難）。韓非子は法家の書で、古いやり方にこだわる人を皮肉るたとえ話が多い。『孟子』は五十歩百歩・助長、『戦国策』は蛇足・漁夫の利、『荘子』は朝三暮四・胡蝶の夢のもとになった書物。"},{"g":"koji","q":"「二つの店が値下げを競って共に弱っている間に、あとから来た別の店が客をすっかり取ってしまった。」この場面に最も合う成語はどれか。","c":["呉越同舟","五十歩百歩","漁夫の利","虎の威を借る狐"],"a":2,"e":"争う二者のすきに第三者が得をするのが「漁夫の利」（戦国策。シギとハマグリが争い、漁師が両方を捕らえた）。「呉越同舟」は敵どうしが同じ場にいて助け合うことで、得をする第三者は出てこない。「五十歩百歩」は二者に大差がないことをいう。"},{"g":"koji","q":"「推敲」のもとになった話の説明として正しいものはどれか。","c":["賈島が「推す」か「敲く」かで迷い、韓愈が「敲く」がよいと言った","賈島が「推す」か「敲く」かで迷い、韓愈が「推す」がよいと言った","韓愈が「推す」か「敲く」かで迷い、賈島が「敲く」がよいと言った","韓愈が「推す」か「敲く」かで迷い、賈島が「推す」がよいと言った"],"a":0,"e":"詩人の賈島が「僧は推す月下の門」の「推」を「敲」に改めるかどうか迷い、夢中になって韓愈の行列に突き当たった。わけを聞いた韓愈は「敲」がよいと答えた（唐詩紀事）。迷ったのが賈島、決めたのが韓愈。選ばれたのは後の字の「敲」である。"},{"g":"koji","q":"「刎頸の交わり」は、だれとだれの交わりから出た語か。","c":["管仲と鮑叔","劉備と諸葛亮","伯牙と鍾子期","廉頗と藺相如"],"a":3,"e":"趙の将軍廉頗と、璧を守った藺相如（史記）。藺相如が国のために自分との争いを避けていたと知った廉頗がわび、首を切られても悔いない友となった。管仲と鮑叔は「管鮑の交わり」、劉備と諸葛亮は「水魚の交わり」、伯牙と鍾子期は「知音」。"},{"g":"koji","q":"「起こる見込みのほとんどない災いを一人で案じ続けて、夜も眠れずにいる。」この様子に最も合う成語はどれか。","c":["蛇足","杞憂","四面楚歌","塞翁が馬"],"a":1,"e":"杞の国の人が「天が落ちてきたらどうしよう」と憂えて寝食を忘れた話（列子）から、取り越し苦労を「杞憂」という。「塞翁が馬」は幸不幸が予測できないことで、無用の心配をいう語ではない。「四面楚歌」は、実際に敵に囲まれて孤立していること。"},{"g":"koji","q":"「完璧」のもとになった、藺相如の行動はどれか。","c":["秦王に璧を献上して、約束の十五の城を手に入れた","秦王に奪われかけた璧を、傷つけずに趙へ無事に返した","秦王の示した璧に傷を見つけ、偽物であると見抜いた","秦王の目の前で璧を打ち砕き、趙の意地を示してみせた"],"a":1,"e":"「璧を完うして趙に帰る」（史記・廉頗藺相如列伝）。秦王は十五の城と交換すると言ったが城を渡す気がなく、藺相如は「傷があります」と言って璧を取り戻し、砕くぞと迫ったうえで、従者に持たせてひそかに趙へ送り返した。城は得ておらず、璧も砕いていない。"},{"g":"koji","q":"「背水の陣」の故事の説明として正しいものはどれか。","c":["項羽が、味方の退路を断って、兵に死力を尽くさせた","韓信が、敵の退路を断って、戦わずに降伏させた","項羽が、敵の退路を断って、戦わずに降伏させた","韓信が、味方の退路を断って、兵に死力を尽くさせた"],"a":3,"e":"漢の韓信が趙と戦ったとき、わざと川を背に陣を敷き、逃げ場のない兵を必死に戦わせて勝った（史記・淮陰侯列伝）。断ったのは敵ではなく味方の退路。項羽にも釜を壊し舟を沈めて退路を断った話（破釜沈舟）があるが、「背水の陣」は韓信の故事である。"},{"g":"koji","q":"『十八史略』の「臥薪嘗胆」の話で、「薪に臥した」人と「胆を嘗めた」人の組み合わせとして正しいものはどれか。","c":["薪に臥したのは呉王夫差、胆を嘗めたのは越王勾践","薪に臥したのは越王勾践、胆を嘗めたのは呉王夫差","薪に臥したのも、胆を嘗めたのも、呉王夫差","薪に臥したのも、胆を嘗めたのも、越王勾践"],"a":0,"e":"父を越に討たれた呉王夫差は、薪の上に寝て復讐を誓い、越王勾践を降伏させた。敗れた勾践は苦い胆を嘗めて恥を忘れず、のちに呉を滅ぼした。先に復讐したのが夫差（臥薪）、あとから復讐したのが勾践（嘗胆）と、話の順で覚える。"},{"g":"koji","q":"「四面楚歌」の場面で、四方の漢軍から楚の歌が聞こえたとき、項羽は「漢皆已得楚乎。」と言った。この訳として最も適当なものはどれか。","c":["漢はまだ少しも楚を手に入れていないのか","漢はみな楚に捕らえられてしまったのか","漢はもうすっかり楚を手に入れたのか","漢がどうして楚を手に入れられようか"],"a":2,"e":"「已に」は「もう・すでに」、「得楚」は「楚を得」。敵陣に楚の人がこれほど多いのは、故郷の楚がもう漢のものになったからか、と項羽は驚いた（史記・項羽本紀）。「未だ」と取ると逆になる。受身や反語を表す字は、この句には無い。"},{"g":"koji","q":"「蛇足」の話で、蛇に足を描き足そうとした者は、酒の杯を奪われて「蛇固無足。子安能為之足。」と言われた。「子安能為之足」の訳として最も適当なものはどれか。","c":["あなたはどうやって蛇に足を描くことができたのか","あなたはどこで蛇に足を描くことができるのか","あなたはどうして蛇に足を描こうとしないのか","あなたはどうして蛇に足を描けようか"],"a":3,"e":"「安くんぞ能く〜んや」は反語で、「どうして〜できようか、できない」。「子安くんぞ能く之が足を為らんや」と読む。直前の「蛇固より足無し」（蛇にはもともと足がない）を受けているので、方法や場所をたずねる疑問には取れない。（戦国策・斉策）"},{"g":"koji","q":"『韓非子』は「守株」のたとえ話で、どのような人々を批判したか。","c":["手を加えず、自然のままにまかせて世を治めようとする人々","厳しい法と刑罰だけに頼って、民を治めようとする人々","昔の聖王の政治を、そのまま今の世に行おうとする人々","偶然の幸運をあてにして、日々の仕事を怠ける農民たち"],"a":2,"e":"ウサギが株に当たったのは一度きりの偶然。それを待ち続ける農夫は、時代が変わったのに先王のやり方を守る人々（儒家）のたとえである。農民を戒めた話と読むのは、たとえの表面で止まった読み方。法に頼るのは韓非子自身の立場で、批判の相手ではない。"},{"g":"koji","q":"「刻舟求剣」は、舟から剣を落とした人が舟べりに印を刻み、舟が岸に着いてからその印の下の水中を探した、という話から出た語である。これと教訓が最も近い成語はどれか。","c":["蛇足","守株","杞憂","助長"],"a":1,"e":"舟は進んだのに印の所を探すのは、時の移り変わりに気づかず、古いやり方にこだわること。切り株を見張り続ける「守株」と同じ教訓である。「助長」は手を出してかえって害すること、「蛇足」は余計な付け足し、「杞憂」は無用の心配で、教訓が違う。"},{"g":"koji","q":"『戦国策』で「漁夫の利」のたとえ話は、何を思いとどまらせるために語られたか。","c":["趙が燕を攻めること","燕が趙を攻めること","秦が趙を攻めること","趙が秦を攻めること"],"a":0,"e":"趙が燕を攻めようとしたとき、蘇代が燕のために趙王に説いた。シギとハマグリ（趙と燕）が争えば、強国の秦が漁師となって両方を取ってしまう、という理屈である。攻めようとしていたのは趙で、秦は「第三者」の役。たとえの三者を国に当てはめて読む。"},{"g":"koji","q":"『戦国策』の「虎の威を借る狐」は、楚の王に「北方の国々は、軍を任せている昭奚恤を恐れているそうだが、本当か」と問われて、家臣の江乙が語ったたとえ話である。江乙が王に伝えようとしたことはどれか。","c":["諸国が恐れているのは、王ではなく軍を率いる昭奚恤である","諸国は恐れるふりをしているだけで、実は王を侮っている","諸国が恐れているのは、昭奚恤本人ではなく王の軍勢である","諸国が恐れているのは、王と昭奚恤が心を合わせていることだ"],"a":2,"e":"楚王に「北方の国々は昭奚恤を恐れているそうだが」とたずねられ、江乙が狐と虎の話で答えた。獣が逃げたのは、狐ではなく後ろの虎を恐れたから。狐＝軍を任された昭奚恤、虎＝王の兵力である。狐と虎を逆に当てはめると、意味が反対になる。（戦国策・楚策）"},{"g":"koji","q":"「漁夫の利」「蛇足」「虎の威を借る狐」は、いずれも相手を説得するために語られたたとえ話である。この三つをすべて載せる書物はどれか。","c":["韓非子","孟子","列子","戦国策"],"a":3,"e":"三つとも『戦国策』（漁夫の利＝燕策、蛇足＝斉策、虎の威を借る狐＝楚策）。相手に攻撃をやめさせる、王に実情を悟らせるなど、策略のための話が多い。『韓非子』は矛盾・守株、『孟子』は五十歩百歩・助長、『列子』は杞憂のもとになった書物。"},{"g":"koji","q":"猿を飼う狙公の話（朝三暮四）と、井戸の中の蛙に海の話は通じないという話（井の中の蛙）を、ともに載せる書物はどれか。","c":["荘子","孟子","韓非子","論語"],"a":0,"e":"どちらも『荘子』（朝三暮四＝斉物論、井の中の蛙＝秋水）。荘子は道家で、ものの見方の狭さを寓話で突く。「胡蝶の夢」も荘子。朝三暮四は『列子』にも見える。同じ動物の寓話でも、王を説く『孟子』、愚か者を皮肉る『韓非子』とは色合いが違う。"},{"g":"koji","q":"「塞翁が馬」の話で、飼っていた馬が胡の地へ逃げ、人々が見舞いに来ると、老人は「此何遽不為福乎。」と言った。この訳として最も適当なものはどれか。","c":["これがどうして幸いになることがあろうか","これがどうして幸いにならないことがあろうか","これはどうして幸いにならなかったのだろうか","これをどうにか急いで幸いに変えられないか"],"a":1,"e":"「何遽ぞ〜ざらんや」は反語。「不」と合わせて「きっと幸いになる」という強い肯定になる。数か月後、逃げた馬は胡の駿馬を連れて帰ってきた（淮南子・人間訓）。「不」を落として訳すと反対の意味になる。禍と福が入れかわる話の筋から確かめる。"},{"g":"koji","q":"「呉越同舟」は、「仲の悪い呉の人と越の人も、同じ舟で嵐にあえば、左右の手のように助け合う」という文から出た語である。この文を載せる書物はどれか。","c":["史記","十八史略","戦国策","孫子"],"a":3,"e":"『孫子』九地篇。兵を、力を合わせるしかない状況に置けば、敵どうしでさえ助け合う、という兵法の説明である。呉と越の争いの物語（臥薪嘗胆）は『十八史略』などの歴史書に見えるが、この成語は歴史書ではなく兵法書から出ている。"},{"g":"koji","q":"蘇秦は「寧ろ鶏口と為るも、牛後と為る無かれ」と説いた。この言葉で蘇秦が勧めたことはどれか。","c":["秦と個別に同盟を結び、自国の安全を保つこと","秦に従わず、諸国が同盟して秦に対抗すること","秦に従って、大国の力を借りて他国を攻めること","秦とも諸国とも結ばず、自国だけで守りぬくこと"],"a":1,"e":"「牛後」は大国秦の後ろにつくこと、「鶏口」は小さくても一国の主であること。蘇秦は韓王にこう説き、六国が結んで秦に当たる合従の策を進めた（史記・蘇秦列伝）。秦と個別に結ぶのは張儀の連衡の策で、蘇秦が退けた側の道である。"},{"g":"koji","q":"「先づ隗より始めよ」で、郭隗が燕の昭王に勧めたことはどれか。","c":["まず王が自ら手本を示せば、家臣もよく働くようになる","まず身近な家臣の意見を聞けば、国の実情がよく分かる","まず自分のような者を厚く用いれば、より優れた人材が集まる","まず自分のような者を退ければ、優れた人材だけが残る"],"a":2,"e":"賢者を招きたい昭王に、郭隗は「私程度の者でさえ厚遇されると知れば、もっと優れた人が遠くからでも来る」と説いた。実際に楽毅らが集まった。今は「言い出した者から始めよ」「手近な所から始めよ」の意味で使うが、もとは人材を招く策である。"},{"g":"koji","q":"「我を生む者は父母、我を知る者は鮑子なり」と言って、友の理解に感謝したのはだれか。","c":["管仲","鮑叔","晏嬰","藺相如"],"a":0,"e":"「鮑子」は鮑叔のことで、言ったのはその友の管仲（史記・管晏列伝）。貧しい管仲が分け前を多く取っても、鮑叔は欲張りだとは思わなかった。ここから親友の交わりを「管鮑の交わり」という。言葉の中に名が出る鮑叔を、話し手と取り違えやすい。"},{"g":"koji","q":"「泣いて馬謖を斬る」の故事の説明として正しいものはどれか。","c":["劉備が、命令に背いて敗れた馬謖を、軍の規律のために処刑した","諸葛亮が、命令に背いて敗れた馬謖を、軍の規律のために処刑した","諸葛亮が、敵に寝返った馬謖を、裏切りへの見せしめに処刑した","劉備が、敵に寝返った馬謖を、裏切りへの見せしめに処刑した"],"a":1,"e":"蜀の諸葛亮は、目をかけていた馬謖が指示に背いて大敗すると、私情を捨てて処刑した（三国志）。劉備の死後のことで、斬ったのは劉備ではない。馬謖は裏切ったのではなく、命令に背いて敗れた。規律のためには愛する者でも罰することをいう。"},{"g":"koji","q":"「白眉」は、兄弟五人の中で最も優れていた人の眉に、白い毛があったことから出た語である。その人はだれか。","c":["馬良","馬謖","関羽","諸葛亮"],"a":0,"e":"蜀の馬良（三国志・蜀書）。馬氏の五兄弟はみな優秀だったが、中でも眉に白毛のまじる馬良が最も優れていると言われた。「泣いて馬謖を斬る」の馬謖はその弟で、取り違えやすい。多くの中で最も優れたものを「白眉」という。"},{"g":"koji","q":"「他山の石」の意味として最も適当なものはどれか。","c":["他人のすぐれた言動を、自分の手本として見習うこと","他人の身に起きた事は、自分には関わりがないこと","他人の助けを借りずに、自分の力だけで磨くこと","他人のよくない言動も、自分を磨く助けになること"],"a":3,"e":"「他山の石、以て玉を攻くべし」（詩経・小雅）。よその山の粗い石でも、自分の玉を磨く砥石になる。もとが「粗い石」なので、すぐれた人を手本にする意味には使わず、目上の人の言動にも使わない。「自分に関わりがない」は「対岸の火事」との混同。"},{"g":"koji","q":"『論語』の「過ぎたるは猶ほ及ばざるがごとし」の意味として最も適当なものはどれか。","c":["やり過ぎるのは、足りないのよりもなおよくない","やり過ぎるのは、足りないのに比べればまだよい","やり過ぎるのは、足りないのと同じようによくない","過ぎたことは、今さら悔やんでも取り返しがつかない"],"a":2,"e":"「猶ほ〜ごとし」は再読文字で、「ちょうど〜と同じだ」。孔子が、行き過ぎる弟子と控えめすぎる弟子を比べ、ほどよさを外れている点でどちらも同じだと答えた（論語・先進）。優劣をつける訳は「猶」を比較と取り違えたもの。「過ぎたこと」と読むのも誤り。"},{"g":"koji","q":"「資料もよく調べ、文章も整っているが、いちばん肝心な結論の一文が抜けている。」この報告書の評として最も適当なものはどれか。","c":["画竜点睛を欠く","蛇足を加える","推敲を重ねる","五十歩百歩である"],"a":0,"e":"画家の張僧繇が竜の絵に最後に瞳を描き入れると、竜が天に昇ったという話から、最後の大事な仕上げを「画竜点睛」という。それが抜けているのが「画竜点睛を欠く」。「蛇足」は反対に、要らないものを足すこと。足りないのか余計なのかで分ける。"},{"g":"koji","q":"「社長が、まだ若い技術者の家をみずから何度も訪ね、ぜひ力を貸してほしいと頼んだ。」この場面に最も合う成語はどれか。","c":["水魚の交わり","三顧の礼","先づ隗より始めよ","登竜門"],"a":1,"e":"劉備が、まだ無名だった諸葛亮の庵を三度訪ねて迎えた話から、目上の者が礼を尽くして人を招くことを「三顧の礼」という。「水魚の交わり」は迎えた後の二人の親密さ。「先づ隗より始めよ」は身近な者の厚遇から人材を集める策、「登竜門」は出世の関門で、どちらも訪ねる話ではない。"},{"g":"shiso-bungaku","q":"孔子が最も重んじた、人を思いやる心を表す語はどれか。","c":["仁","礼","義","道"],"a":0,"e":"儒家の中心の徳は「仁」（人を思いやる心）。「礼」は、その仁を形に表して人との関係を整える作法・秩序で、心そのものではない。「道」は道家が重んじる語。文章に「仁」「礼」「君子」が出てきたら、まず儒家の立場ではないかと考える。"},{"g":"shiso-bungaku","q":"「人は生まれつき善の芽をもっており、それを育てれば徳になる」と説いた思想家はだれか。","c":["荀子","孟子","孔子","老子"],"a":1,"e":"性善説は孟子。善の芽を「四端」と呼ぶ。同じ儒家の荀子は反対に性悪説をとり、礼と教育で正すと説いた。孔子は仁と礼を説いたが、性が善か悪かを正面から論じたのは後の孟子と荀子である。老子は道家で、善悪を人が決めること自体を疑う。"},{"g":"shiso-bungaku","q":"荀子の「人之性悪、其善者偽也。」（人の性は悪、其の善なる者は偽なり）の「偽」の意味として最も適当なものはどれか。","c":["うそをつくこと（虚偽）","見せかけであること（偽善）","人の手を加えること（人為）","まちがっていること（誤り）"],"a":2,"e":"「偽」は「人」と「為」で、後からの努力・人為のこと。人の善は生まれつきではなく、礼と学問で作り上げた結果だ、という意味になる。「うそ」「偽善」と取ると、「善人はみな嘘つきだ」という別の主張になってしまう。性悪説でいちばん取り違えやすい所。"},{"g":"shiso-bungaku","q":"荀子は、人の性は悪であるとしたうえで、それをどうすればよいと説いたか。","c":["厳しい法と刑罰によって、外から抑える","手を加えず、自然のままにまかせておく","もとからある善の芽を、大切に育てていく","礼と学問によって、後から正していく"],"a":3,"e":"荀子は儒家なので、正す手段は礼と教育である（「青は藍より出でて藍より青し」も学問の勧め）。法と刑罰で抑えるのは、荀子に学んだ韓非子ら法家の立場で、ここが師と弟子の分かれ目。自然にまかせるのは道家、善の芽を育てるのは孟子の性善説。"},{"g":"shiso-bungaku","q":"孟子は「惻隠之心、□之端也。」（惻隠の心は、□の端なり）と述べた。□に入る語はどれか。","c":["義","礼","仁","智"],"a":2,"e":"惻隠（人の不幸をいたましく思う心）は「仁」の芽生えである。孟子は四端として、惻隠＝仁、羞悪＝義、辞譲＝礼、是非＝智を挙げた。四つの対応を入れかえた形で問われるので、「かわいそうだと思う心＝思いやりの仁」と意味で結びつける。"},{"g":"shiso-bungaku","q":"殷の紂王を周の武王が討ったことについて、孟子は「聞誅一夫紂矣、未聞弑君也。」（一夫紂を誅するを聞く、未だ君を弑するを聞かざるなり）と答えた。この言葉の趣旨はどれか。","c":["徳を失った紂はもはや君主ではなく、討っても君主殺しではない","紂は暴君ではあるが君主であり、討ったのはやはり罪である","紂が討たれたという話は、確かな事実としては聞いていない","臣下が君主を討つことは、どのような場合でも罪にならない"],"a":0,"e":"「一夫」は「ただの男」。仁義を損なった紂は天命を失い、君主の資格がないので、討っても「弑」（臣下が君主を殺すこと）に当たらない、という理屈で、易姓革命の考え方である。「どのような場合でも」は言い過ぎで、条件は君主が徳を失ったこと。"},{"g":"shiso-bungaku","q":"「上善若水。」（上善は水のごとし）という言葉に表れている考え方は、どの学派のものか。","c":["儒家","法家","兵家","道家"],"a":3,"e":"『老子』の言葉。水は争わず、人のいやがる低い所へ流れる。その在り方を最上とするのは、作為を捨てて自然にまかせる道家の考え（無為自然）である。徳や礼で人を整える儒家、法で国を治める法家とは、理想の向きが違う。"},{"g":"shiso-bungaku","q":"道家は、儒家の説く仁や礼をどのように見たか。","c":["身内をひいきする愛で、公平さを欠くと見た","人がこしらえた作りごとで、自然にそむくと見た","理想にすぎず、乱世の役には立たないと見た","徳の根本であり、さらに深めるべきだと見た"],"a":1,"e":"道家にとって仁や礼は「人為」。善い行いを決めるから、そこから外れる者が生まれる、と考える。身内びいきだと批判したのは墨家（兼愛の立場から）、乱世の役に立たないとして法を説いたのは法家。儒家への批判は学派ごとに理由が違うので、理由で見分ける。"},{"g":"shiso-bungaku","q":"荘子の「胡蝶の夢」は、夢で蝶になった荘周が、覚めてから「自分が蝶になったのか、蝶が自分になったのか分からない」と語る話である。この話が示す考え方はどれか。","c":["人の一生は、夢のように短くはかないものである","自分と蝶、夢と現実の区別は、絶対のものではない","夢の中でこそ、人は本当の自由を得ることができる","夢と現実を取り違えるのは、心が乱れているからだ"],"a":1,"e":"荘子は、是非・大小・自他などの区別を、人が立てた相対的なものと見る（万物斉同）。蝶と荘周の区別がつかないという話は、その考えを寓話にしたもの。「人生ははかない」は後の使われ方で、荘子の言いたいことではない。寓話は本題の思想に引きつけて読む。"},{"g":"shiso-bungaku","q":"墨家は「兼愛」の立場から、儒家の説く愛をどのように批判したか。","c":["形ばかりを整えて、心のこもらない愛だと批判した","人がこしらえた、自然にそむく愛だと批判した","情に流されて、法をゆがめる愛だと批判した","身内から順に薄くなる、差別のある愛だと批判した"],"a":3,"e":"儒家の愛は親・兄弟から始めて他人へ広げるので、遠い人ほど薄くなる（別愛）。墨家はこれが争いのもとだとして、自分の親も他人の親も等しく愛する「兼愛」を説いた。「自然にそむく」は道家から、「法をゆがめる」は法家からの批判に当たる。"},{"g":"shiso-bungaku","q":"墨家の説いた「非攻」の内容として最も適当なものはどれか。","c":["他国を攻める侵略の戦争を否定する","攻める戦争も守る戦争もすべて否定する","戦わずに敵を屈服させるのを最上とする","勝つ見込みのない無謀な戦争を否定する"],"a":0,"e":"墨家が否定したのは侵略の戦争で、守る戦いは否定していない。実際に城を守る技術を持ち、攻められる国を助けた。かたく守ることを「墨守」というのはここから。「戦わずに勝つ」は兵家の孫子の考え。「すべての戦争」と広げた選択肢が誤り。"},{"g":"shiso-bungaku","q":"次の主張のうち、法家の立場から述べられたものはどれか。","c":["上に立つ者が身を正せば、民は命じなくても従う","決まりを増やせば増やすほど、世はかえって乱れる","身分の上下を問わず、同じ法と賞罰を当てはめよ","自分の国と他人の国を区別せず、等しく利をはかれ"],"a":2,"e":"法家は徳や情に頼らず、誰にでも同じように及ぶ法と、信賞必罰（功には必ず賞、罪には必ず罰）で国を動かす。「法は貴きに阿らず」（韓非子）。上の者が身を正すのは儒家の徳治、決まりを増やすなというのは道家、自他を区別するなというのは墨家の兼愛。"},{"g":"shiso-bungaku","q":"法家の韓非子と李斯が、ともに学んだ師はだれか。","c":["孟子","墨子","老子","荀子"],"a":3,"e":"二人は儒家の荀子に学んだ。荀子の「人の性は悪」という見方を受けつぎながら、正す手段を礼・教育から法・刑罰へ移したのが法家である。儒家の門から法家が出たという流れは、性悪説と法治のつながりを考えるときの前提になる。"},{"g":"shiso-bungaku","q":"戦国時代の縦横家・蘇秦が説いた「合従」とは、どのような策か。","c":["六国がそれぞれ個別に、強国の秦と同盟を結ぶ","遠い国と同盟を結び、近くの国から攻めていく","六国が同盟を結び、強国の秦に対抗する","六国が互いに争い、勝ち残った国が秦に当たる"],"a":2,"e":"合従は、南北（縦）に並ぶ六国が手を結んで西の秦に当たる策で、蘇秦が説いた。これに対し、六国それぞれが秦と結ぶのが張儀の「連衡」。二つを合わせて「合従連衡」という。遠い国と結んで近い国を攻めるのは「遠交近攻」という別の策。"},{"g":"shiso-bungaku","q":"「白い馬は馬ではない」（白馬非馬）のように、言葉（名）と実体（実）の関係を論じた、諸子百家の一派はどれか。","c":["縦横家","名家","兵家","道家"],"a":1,"e":"公孫竜らの名家。「白馬」は色と形を合わせた名で、形だけを指す「馬」とは別だ、という論理の議論をした。弁舌で知られる点は縦横家と似るが、縦横家（蘇秦・張儀）は諸侯に外交の策を説いて回った人々で、関心は論理ではなく国どうしの駆け引きにある。"},{"g":"shiso-bungaku","q":"秦が国を治めるために採用した学派と、漢以後に国の学問となった学派の組み合わせとして正しいものはどれか。","c":["秦は法家、漢以後は儒家","秦は儒家、漢以後は法家","秦は法家、漢以後は道家","秦は道家、漢以後は儒家"],"a":0,"e":"秦は法家の考えで厳しい法を敷き、初めて中国を統一したが、短い年月で滅んだ。漢の時代に儒学が国の学問となり、以後の官人は儒家の経典を学んで役人になった。漢文に出てくる官人が君主に「徳」を説くのは、この土台があるからである。"},{"g":"shiso-bungaku","q":"『論語』はどのような書物か。","c":["孔子が自分の考えを、みずから書きあらわした書物","孔子の教えを、後の時代の孟子が解説した書物","孔子と弟子の言行を、弟子や孫弟子がまとめた書物","孔子が魯の国の歴史を、年代順に記した書物"],"a":2,"e":"『論語』は孔子の著作ではなく、弟子や孫弟子たちが師の言葉と行いをまとめたもの。だから「子曰はく」（先生が言われた）と、弟子の側からの敬った書き方になっている。魯の歴史を年代順に記したのは『春秋』で、五経の一つである。"},{"g":"shiso-bungaku","q":"「四書」の組み合わせとして正しいものはどれか。","c":["論語・孟子・詩経・春秋","論語・孟子・荀子・中庸","論語・老子・大学・中庸","論語・孟子・大学・中庸"],"a":3,"e":"四書は『論語』『孟子』『大学』『中庸』。宋の朱子が儒学の入門として重んじた。『詩経』『春秋』は五経（易・書・詩・礼・春秋）のほう。『荀子』は儒家の書だが四書には入らず、『老子』は道家の書である。四書五経は科挙の土台でもあった。"},{"g":"shiso-bungaku","q":"『史記』の著者と書き方の組み合わせとして正しいものはどれか。","c":["司馬遷・紀伝体","司馬遷・編年体","司馬光・紀伝体","司馬光・編年体"],"a":0,"e":"『史記』は漢の司馬遷が著した通史で、人物ごとに記す紀伝体（本紀・世家・列伝など）。年代順に記す編年体の代表は、宋の司馬光の『資治通鑑』。同じ「司馬」で取り違えやすいので、「遷―史記―紀伝体」「光―通鑑―編年体」と組で覚える。"},{"g":"shiso-bungaku","q":"次の歴史書のうち、年代の順に出来事を記す「編年体」で書かれたものはどれか。","c":["史記","資治通鑑","漢書","三国志"],"a":1,"e":"『資治通鑑』（宋・司馬光）は編年体。『史記』『漢書』『三国志』はどれも、帝王の記録と個人の伝記を柱にする紀伝体で書かれている。編年体にはほかに『春秋』がある。書名と体裁の組み合わせは、そのまま設問になる。"},{"g":"shiso-bungaku","q":"『漢書』の説明として正しいものはどれか。","c":["班固が著した、前漢一代を扱う編年体の歴史書","司馬遷が著した、前漢一代を扱う紀伝体の歴史書","班固が著した、太古から前漢までを扱う紀伝体の歴史書","班固が著した、前漢一代を扱う紀伝体の歴史書"],"a":3,"e":"『漢書』は後漢の班固の著。『史記』にならった紀伝体だが、太古から漢の武帝のころまでを通して書いた『史記』と違い、前漢という一つの王朝だけを扱う。著者（司馬遷か班固か）、扱う範囲、体裁の三点を一つずつ確かめる。"},{"g":"shiso-bungaku","q":"「唐宋八大家」のうち、唐代の二人の組み合わせとして正しいものはどれか。","c":["韓愈・白居易","韓愈・柳宗元","欧陽脩・蘇軾","柳宗元・王安石"],"a":1,"e":"八大家はすぐれた文章家八人で、唐が韓愈・柳宗元、宋が欧陽脩・蘇洵・蘇軾・蘇轍・曾鞏・王安石。白居易は韓愈と同じころの唐の人だが、詩人として名高く、八大家には入らない。欧陽脩・蘇軾・王安石は宋の人である。"},{"g":"shiso-bungaku","q":"韓愈・柳宗元が「古文」を唱えて退けようとした、当時流行の文体はどれか。","c":["話し言葉に近く、俗語を多く交える文","短い問答を並べ、説明をはぶいた文","対句を連ね、字数や飾りを重んじる文","詩のように韻を踏み、節をつけて歌う文"],"a":2,"e":"六朝から唐にかけては、四字・六字の対句を連ねて飾る駢文（四六駢儷文）が流行した。韓愈らはこれを退け、漢以前のような、言いたいことがまっすぐ伝わる散文を手本にした。これが古文復興で、宋の欧陽脩・蘇軾らに受けつがれた。"},{"g":"shiso-bungaku","q":"後漢の末から東晋までの名士たちの言行や逸話を、短い話として集めた書物はどれか。","c":["世説新語","文選","戦国策","十八史略"],"a":0,"e":"『世説新語』は南朝の宋の劉義慶の編。名士の機知ある受け答えや人物評を集めている。『文選』は梁の昭明太子が編んだ詩文の選集、『戦国策』は戦国時代の遊説家の弁論集、『十八史略』は歴代の史書を初学者向けに要約した歴史書。"},{"g":"shiso-bungaku","q":"中国の王朝を古い順に並べたものとして正しいものはどれか。","c":["秦→漢→晋→三国→南北朝→隋→唐→宋","秦→漢→三国→晋→南北朝→隋→唐→宋","漢→秦→三国→晋→南北朝→隋→唐→宋","秦→漢→三国→晋→南北朝→唐→隋→宋"],"a":1,"e":"秦の統一→漢（項羽と劉邦、司馬遷）→三国（諸葛亮）→晋・南北朝（陶淵明）→隋（科挙の始まり）→唐（李白・杜甫・韓愈）→宋（蘇軾・司馬光）。秦と漢、三国と晋、隋と唐の前後を入れかえた並びが誤り。人物と結びつけて順を固める。"},{"g":"shiso-bungaku","q":"家柄によらず、試験によって官僚を選ぶ「科挙」が始まった王朝はどれか。","c":["隋","漢","唐","宋"],"a":0,"e":"科挙は隋に始まり、唐・宋へと受けつがれた。唐の杜甫・白居易・韓愈らの詩文を読むとき、及第・落第や官途の浮き沈みが背景になるのはこのためである。漢には推薦による登用はあったが、試験で広く選ぶ科挙はまだ無い。"},{"g":"shiso-bungaku","q":"中国で、官人を低い地位に落として地方へ移すことを「左遷」というのはなぜか。","c":["都の左（東）に、罪人を送る土地があったから","左は不吉な方角で、罪人の通る道とされたから","「左」の字に、助ける・補うの意味があるから","右を上位とし、左へ移すのは格下げだから"],"a":3,"e":"中国では、戦国から漢のころ右を上位としたので、左へ移す（遷す）ことが降格を表した。日本の官制では左大臣が右大臣より上で、中国とは逆になる。左遷された官人は都から遠い任地へ行かされる。漢詩に「都が遠い」「故郷が恋しい」が多いのはこの人事のためで、単なる旅の感傷ではなく、政治に敗れた者の嘆きとして読む。"},{"g":"shiso-bungaku","q":"漢文で、臣下が君主の過ちを正そうとして意見を述べることを表す字はどれか。","c":["讒","謗","諫","誅"],"a":2,"e":"「諫む」は、目上の過ちを言葉で正すこと。君主を諫めるのは臣下の務めとされ、聞き入れる君主は名君、退ける君主は暗君として描かれる。「讒」は人を陥れるための告げ口、「謗」は悪く言うこと、「誅」は罪ある者を討つこと。諫と讒は場面が近いので注意。"},{"g":"shiso-bungaku","q":"問答の文章で「対曰」（対へて曰はく）とあるとき、そこから分かることはどれか。","c":["答えた人は、問うた人より目下である","答えた人は、問うた人より目上である","答えた人は、問うた人に反論している","答えた人は、問うた人に問い返している"],"a":0,"e":"「対ふ」は、目下の者が目上の問いにかしこまって答えるときに使う。君主と臣下、師と弟子の問答に出る。「対」の字から「対立・反論」と取るのは誤り。主語が書かれていなくても、「対曰」があれば上下関係から話し手が決められる。"},{"g":"shiso-bungaku","q":"官職を辞して田園に帰り、その心境を「帰去来辞」に書いた、隠逸の代表とされる人はだれか。","c":["白居易","陶淵明","屈原","王維"],"a":1,"e":"陶淵明は「帰りなんいざ、田園将に蕪れなんとす」と歌い、官を捨てて田園に生きた。官をやめて隠れ住む生き方は、俗世に染まらない立派な選択とされた。白居易は左遷を経験した唐の官人、屈原は国を追われた楚の人で、隠逸の人ではない。"}];
+  var GUIDES = {"goku-fukushi":"## まず「すなはち」の五字を分ける\n\n| 字 | 意味 | 見分けの決め手 |\n| --- | --- | --- |\n| 則 | 〜すれば、その場合は | 上を「〜ば」と受ける（レバ則） |\n| 即 | すぐに／とりもなおさず〜だ | 動作の上＝すぐに、名詞の間＝つまり |\n| 便 | すぐに、そのまま | 即に近い |\n| 乃 | そこで、そこではじめて、なんと | 間をおく・意外さ |\n| 輒 | 〜するたびに、いつも | くり返し |\n\n## 同じ読みでも字で意味が違う\n\n- **つひに**：遂＝そのまま・こうして／卒・終・竟＝最後には・結局\n- **また**：亦＝〜もまた（同じく）／又＝その上／復＝もう一度\n- **まさに**：方・正＝ちょうど今（再読しない）／将・且＝今にも〜しようとする／当＝〜すべきだ\n- **すでに**：已・既／**なほ**：尚・猶＝まだ、やはり／**かつて**：嘗・曾＝以前に\n\n## 読みを覚える副詞\n\n蓋（けだし＝思うに）、固（もとより）、益・愈（ますます・いよいよ）、忽（たちまち）、暫（しばらく）、適（たまたま）、咸（みな）、私（ひそかに）、相（あひ＝互いに。相手がいることを示すだけの場合もある）。\n\n## 二字でつなぐ語\n\n| 語 | 読み | 意味 |\n| --- | --- | --- |\n| 是以 | ここをもつて | だから |\n| 於是 | ここにおいて | そこで |\n| 然後 | しかるのちに | そうなってはじめて |\n| 然則 | しからばすなはち | それならば |\n| 雖然 | しかりといへども | そうではあるが |\n| 不然 | しからずんば | そうでなければ |\n\n**現代語の感じで訳さない。**「遂に」を「苦労の末やっと」、「暫く」を「久しぶり」と取るのがよくある誤り。\n","goku-tagi":"## 見分けの手順\n\n1. **位置を見る**：文末か、動詞の上か、名詞の上（下から返る）か、述語そのものか\n2. **下に何が続くかを見る**：場所、人、渡す物、動詞\n3. **対になる字を探す**：「好」と対なら「悪（にく）む」、「新」と対なら「故（ふる）し」\n\n## 位置で決まる字\n\n| 字 | 下から返る・名詞の上 | 動詞の上 | 述語になる | 文末 |\n| --- | --- | --- | --- | --- |\n| 与 | と | ともに | あたふ・くみす・あづかる | か・や |\n| 為 | ために | る・らる（受身） | なす・なる・たり | ― |\n| 自 | より | みづから・おのづから | ― | ― |\n| 如・若 | ごとし・しく | もし（文頭） | ゆく（如）・なんぢ（若は人を指す） | ― |\n| 見 | ― | る・らる（受身） | みる・まみゆ・あらはる | ― |\n| 已 | ― | すでに | やむ | のみ |\n\n## 意味の幅が広い字\n\n- **故**：ゆゑ（理由）／ふるし（古い）／もと（以前）／ことさらに（わざと）\n- **悪**：あし／にくむ／いづくんぞ・いづくにか\n- **過**：すぐ／あやまつ／よぎる（立ち寄る）\n- **遺**：のこす／おくる（贈る）／わする\n- **道**：みち／いふ　**説**：とく／よろこぶ（＝悦）　**数**：かず／しばしば／せむ\n- **謝**：わびる／礼を言う／断る／別れを告げる\n- **辞**：ことば／断る／別れを告げる\n\n**一つの読みに決めてかからない。**同じ「鴻門の会」の中でも「謝」「辞」は場面ごとに意味が変わる。だれがだれに、何のためにする動作かを確かめる。\n","goku-yomi":"## 見分けの手順\n\n1. **二字で一語か**を先に疑う（所以・以為・所謂・何為・幾何・須臾）。一字ずつ読まない\n2. **現代語と同じ形の語ほど疑う**。意味がずれている語が問われる\n3. 人を指す語は、**だれがだれに言っているか**で決める\n\n## 二字で読む語\n\n| 語 | 読み | 意味 |\n| --- | --- | --- |\n| 所以 | ゆゑん | 理由、手段 |\n| 以為 | おもへらく | 〜と思う |\n| 所謂 | いはゆる | 世に言うところの |\n| 何為 | なんすれぞ | どうして |\n| 何以 | なにをもつて（か） | 何によって、どうして |\n| 何如 | いかん | どのようであるか（状態） |\n| 如何・奈何 | いかんせん | どうしたらよいか（方法） |\n| 幾何 | いくばく | どれほど |\n| 須臾 | しゆゆ | わずかの間 |\n| 少焉 | しばらくして | 少し時がたって |\n\n## 現代語と意味がずれる語\n\n| 語 | 漢文での意味 |\n| --- | --- |\n| 人間（じんかん） | 世の中、俗世間 |\n| 故人 | 昔なじみの友 |\n| 百姓（ひやくせい） | 人民 |\n| 城 | 城壁で囲まれた町 |\n| 師 | 軍隊（先生の意味もある） |\n| 多少 | どれほど（多く） |\n| 大丈夫 | 立派な男子 |\n| 先生 | 年長者 |\n| 走 | 逃げる |\n\n## 人を指す語\n\n- 自分：**寡人**（王侯の自称）、臣、**不肖**（愚かな私）\n- 相手：**子**・**足下**・卿・君（あなた）、**夫子**（先生）\n- まわり：**左右**（側近）、**小人**（徳のない人）⇔君子\n","kaeriten":"## 付ける手順\n\n1. 書き下し文の漢字を、読む順に拾う（ひらがなになった **不・可・使・与・自・也** と、再読文字の二度目も数える。置き字は読まないが字数に入れる）\n2. **下から上へ返る所**を見つけ、返る直前の字と返った先の字に印を付ける\n3. へだてる字数で点を決める\n\n| 返り方 | 使う点 |\n| --- | --- |\n| すぐ下の一字から返る | **レ点** |\n| 二字以上へだてて返る | **一二点**（さらに上へ返れば三点） |\n| 一二点をはさんで返る | **上下点**（三か所なら上中下点） |\n| レ点で返られ、続けて二点へ返る | **一レ点** |\n| 下から熟語へ返る | 上の字に二点を付け、**ハイフン**で結ぶ |\n\n## 誤答の見抜き方\n\n- **レ点は一字しか返れない。** 「読[レ]漢文」では「漢」からしか返れない\n- **返り点のない字は上から読む。** 二点を付ける字を一つ上にずらすと、動詞を目的語より先に読んでしまう\n- **一点は、返る直前の字に付ける。** 一つ手前だと、下の字が外に残る\n- **上下点は、内側に一二点があるときだけ。** 内側がレ点だけなら一二点で足りる\n- **再読文字・使役・否定**は、どこまでを受けるかで返る元の字が決まる。「使ＡＢ」はＢの動詞から「使」へ返る\n\n## 確かめ方\n\n選んだ付け方のとおりに一字ずつ読み、書き下し文の漢字の順と合うかを見る。**上から読む → レ点・二点の字は飛ばす → 一点まで来たら二点へ返る。**\n","kakikudashi":"## 書き下す手順\n\n1. **返り点どおりに読む順を決める**（上から読む。レ点・二点・下点の字は飛ばし、一点・上点まで来たら返る）\n2. **ひらがなに直す字**を拾う\n3. **書かない字（置き字）**を消す\n4. 送り仮名を**歴史的仮名遣い**で付ける（思ふ・曰はく・ゐる・ゑ）\n\n## ひらがなに直す字（助詞・助動詞にあたる字）\n\n| 字 | 読み | 字 | 読み |\n| --- | --- | --- | --- |\n| 不・弗 | ず | 也 | なり／や |\n| 可 | べし | 乎・哉・邪 | や／か |\n| 使・令 | しむ | 之 | の |\n| 見・被 | る・らる | 者 | は |\n| 如・若 | ごとし | 与 | と |\n| 自・従 | より | 耳・已 | のみ |\n\n**同じ字でも、動詞・名詞・代名詞なら漢字のまま。** 義を**見**る（動詞）、**之**を習ふ（代名詞）、**如**かず（動詞）、**可**なり（述語）、学を好む**者**（名詞）。\n\n## 書かない字（置き字）\n\n**而・於・于・乎・矣・焉・兮**。読まないので書かない。働きは前後の送り仮名「て・に・より」に移す。ただし、返り点が付いて「於いて」と読むときの「於」は書く。\n\n## 再読文字\n\n一度目は**漢字**、二度目は**ひらがな**。未だ〜ず／将に・且に〜んとす／当に・応に〜べし／宜しく〜べし／須らく〜べし／猶ほ〜ごとし／盍ぞ〜ざる。\n\n## 誤答の見抜き方\n\n- 助動詞の字が漢字のまま残っている（有ら**不**、得**可**からず）\n- 置き字を書いている（〜なり**矣**、学び**而**）\n- 再読文字の二度目がない\n- 返り点と違う順で読んでいる（「不」「無」が打ち消す範囲に注意）\n","kanshi":"## まず形式を決める\n\n**一句の字数**と**句の数**を数える。これで押韻の位置も対句の場所も決まる。\n\n| 句数＼字数 | 五字 | 七字 |\n| --- | --- | --- |\n| 四句 | 五言絶句 | 七言絶句 |\n| 八句 | 五言律詩 | 七言律詩 |\n| それ以外 | 五言古詩 | 七言古詩 |\n\n絶句と律詩が**近体詩**、古詩が**古体詩**。\n\n## 押韻（空欄の字は韻で決める）\n\n- **五言**は偶数句の末\n- **七言**は第一句の末と、偶数句の末\n- 韻字を**音読み**して、終わりの響きがそろう字を選ぶ（間カン・還カン・山サン）。意味の近い字で迷ったら韻で決める\n\n## 対句と律詩の組み立て\n\n律詩は二句ずつを**聯**と呼ぶ。**頷聯と頸聯は必ず対句**。\n\n| 聯 | 句 | 対句 |\n| --- | --- | --- |\n| 首聯 | 第一・二句 | しなくてよい |\n| 頷聯 | 第三・四句 | **する** |\n| 頸聯 | 第五・六句 | **する** |\n| 尾聯 | 第七・八句 | しなくてよい |\n\n対句は、同じ位置の語どうしが対になる。片方が分かれば、もう片方が推せる。\n\n## 絶句の組み立て\n\n**起句→承句→転句→結句**。第三句の転句で場面や視点が変わり、結句で思いを示す。\n\n## 一句の切れ方\n\n- 五言は **二・三**（国破｜山河在）\n- 七言は **二・二・三**（朝辞｜白帝｜彩雲間）\n\n## 詩人\n\n| 時期 | 詩人 |\n| --- | --- |\n| 盛唐 | **李白（詩仙）**、**杜甫（詩聖）**、**王維（詩仏）**、孟浩然、王之渙 |\n| 中唐 | **白居易**（字は楽天）、柳宗元 |\n| 晩唐 | 杜牧 |\n| 宋 | 蘇軾 |\n","koji":"## 解く手順\n\n1. 成語を見たら、**もとの話で「だれが・何をして・どうなったか」**を一文で言ってみる。意味はそこから出てくる\n2. 似た成語が並んだら、**どこが違うか**を一点で言う（下の表）\n3. たとえ話は、**たとえが何を指すか**（狐＝家臣、虎＝王の兵力、のように）を当てはめる。答えはたとえの部分ではなく本題にある\n\n## 取り違えやすい組\n\n| 組 | 見分け |\n| --- | --- |\n| 蛇足 ↔ 画竜点睛を欠く | 余計に足した ↔ 肝心の仕上げが足りない |\n| 守株 ＝ 刻舟求剣 | どちらも、時の変化に気づかず古いやり方にこだわる |\n| 五十歩百歩 ↔ 朝三暮四 | 二つに大差がない ↔ 同じなのに目先の違いにだまされる |\n| 刎頸の交わり・管鮑の交わり・水魚の交わり・知音 | 廉頗と藺相如・管仲と鮑叔・劉備と諸葛亮・伯牙と鍾子期 |\n| 臥薪 ↔ 嘗胆 | 薪に臥したのは呉王夫差、胆を嘗めたのは越王勾践（十八史略） |\n| 背水の陣 | 韓信。断ったのは**味方**の退路 |\n\n## 出典ごとの色\n\n- **戦国策** — 相手を説得する策略の話（漁夫の利・蛇足・虎の威を借る狐）\n- **韓非子** — 愚か者を皮肉る話（矛盾・守株）と、君主への進言（逆鱗）\n- **孟子** — 王を説く話（五十歩百歩・助長）\n- **荘子** — ものの見方の狭さを突く寓話（朝三暮四・井の中の蛙・胡蝶の夢）\n- **史記** — 人物の場面（四面楚歌・背水の陣・完璧・刎頸の交わり・鶏口牛後）\n- 意外な出典 — 呉越同舟は**孫子**、塞翁が馬は**淮南子**、杞憂は**列子**\n\n## 一句を訳すとき\n\n「安くんぞ〜んや」「何遽ぞ〜ざらんや」は**反語**。「不」があれば強い肯定になる。話の筋（このあとどうなったか）で確かめる。\n","shiso-bungaku":"## 見分けの手順\n\n1. 文章の**キーワード**を拾う → 2. **学派**を決める → 3. **結論の向き**を先に読む\n\n| 学派 | 人物 | キーワード | 結論の向き |\n| --- | --- | --- | --- |\n| 儒家 | 孔子・孟子・荀子 | 仁・礼・君子・王道・性善説・性悪説 | 徳を修めよ |\n| 道家 | 老子・荘子 | 道・無為自然・万物斉同・無用の用 | 作為をやめよ |\n| 法家 | 韓非子・商鞅・李斯 | 法・賞罰・信賞必罰・術 | 制度を整えよ |\n| 墨家 | 墨子 | 兼愛・非攻 | 分けへだてるな |\n| 兵家 | 孫子 | 彼を知り己を知る | 戦わずに勝て |\n| 縦横家 | 蘇秦・張儀 | 合従・連衡 | 外交の策 |\n\n## 取り違えやすい組\n\n- **孟子＝性善説 ↔ 荀子＝性悪説**。荀子の「偽」は「うそ」ではなく**人為**\n- **荀子（礼と学問で正す）↔ 韓非子（法と刑罰で抑える）**。韓非子・李斯は荀子の弟子\n- **蘇秦＝合従**（六国が結んで秦に対抗）↔ **張儀＝連衡**（各国が秦と結ぶ）\n- **司馬遷『史記』＝紀伝体 ↔ 司馬光『資治通鑑』＝編年体**\n- **『史記』＝通史 ↔ 班固『漢書』＝前漢一代**\n- 四書＝論語・孟子・大学・中庸 ↔ 五経＝易・書・詩・礼・春秋\n\n## 時代の順\n\n殷 → 周 → 春秋戦国（諸子百家）→ 秦（法家）→ 漢（儒学・史記）→ 三国 → 晋 → 南北朝 → 隋（科挙）→ 唐（李白・杜甫・韓愈）→ 宋（蘇軾・司馬光）\n\n## 読むときに効くこと\n\n- 臣下が君主を**諫む**場面は、聞き入れるかどうかが君主の評価になる\n- **対へて曰はく**は目下が目上に答える形\n- **左遷**・**隠逸**は、詩文の嘆きや静けさの背景\n"};
+  var WORDS = [];
+
+  var els = {};
+  ["unit-groups","selected-unit-box","selected-unit-label","selected-unit-count",
+   "btn-make-quiz","btn-view-guide",
+   "error-banner","error-text","error-close",
+   "view-setup","view-quiz","view-result","view-guide","view-stats",
+   "quiz-count","quiz-score","quiz-unit","quiz-dots","quiz-prompt","quiz-question","quiz-source","quiz-choices",
+   "quiz-feedback","feedback-verdict","feedback-head","feedback-explanation","feedback-translation","feedback-translation-text","feedback-meta",
+   "btn-next-question",
+   "result-frac","result-message","btn-retry-quiz","btn-new-quiz","btn-guide-from-result","btn-change-unit",
+   "guide-content","btn-guide-back","btn-guide-quiz",
+   "stats-body","btn-stats","btn-stats-back","btn-stats-reset","btn-stats-from-result",
+   "btn-wrongbox","btn-wrong-only","range-from","range-to","btn-range"
+  ].forEach(function(id){ els[id.replace(/-([a-z])/g, function(_,c){return c.toUpperCase();})] = document.getElementById(id); });
+
+  var SET_SIZE = 10;
+  var quizData = [];
+  var currentIndex = 0;
+  var score = 0;
+  var results = [];
+  var selectedUnit = null;
+  var isWrongReview = false;
+
+  // 問題文と正解から安定したIDを作る（データの並び順が変わってもずれない）
+  function qid(text){
+    var h = 5381, s = String(text);
+    for(var i=0;i<s.length;i++){ h = ((h*33) ^ s.charCodeAt(i)) >>> 0; }
+    return h.toString(36);
+  }
+  var QID_MAP = {};
+  POOL.forEach(function(q){
+    q.id = qid(q.q + "|" + q.c[q.a]);
+    QID_MAP[q.id] = q;
+  });
+
+  // ===================== 学習記録（この端末のブラウザ内だけに保存） =====================
+  var RECENT_MAX = 60;
+  var DAYS_MAX  = 400;
+
+  function emptyStore(){ return { units:{}, wrong:[], recent:{}, days:[] }; }
+
+  var store = (function(){
+    try{
+      var raw = window.localStorage.getItem(CONFIG.storeKey);
+      if(!raw) return emptyStore();
+      var o = JSON.parse(raw);
+      return {
+        units:  o.units  || {},
+        wrong:  Array.isArray(o.wrong) ? o.wrong : [],
+        recent: o.recent || {},
+        days:   o.days   || []
+      };
+    }catch(e){ return emptyStore(); }
+  })();
+
+  var storageOK = true;
+  function saveStore(){
+    try{ window.localStorage.setItem(CONFIG.storeKey, JSON.stringify(store)); }
+    catch(e){ storageOK = false; }
+  }
+
+  function rangeUnit(from, to){
+    return { id: "r" + from + "-" + to, label: "No." + from + "〜" + to, from: from, to: to };
+  }
+
+  function findUnit(uid){
+    var found = null;
+    UNITS.forEach(function(g){
+      g.items.forEach(function(it){ if(it.id === uid) found = it; });
+    });
+    if(!found){
+      var m = /^r(\d+)-(\d+)$/.exec(uid);
+      if(m) found = rangeUnit(+m[1], +m[2]);
+    }
+    return found;
+  }
+  function unitLabelOf(uid){
+    var u = findUnit(uid);
+    return u ? u.label : uid;
+  }
+
+  function poolOf(unit){
+    if(unit.from){
+      return POOL.filter(function(q){ return q.no >= unit.from && q.no <= unit.to; });
+    }
+    return POOL.filter(function(q){ return q.g === unit.id; });
+  }
+
+  function todayKey(){
+    var d = new Date();
+    function p(n){ return (n<10?"0":"") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+
+  function recordAnswer(id, isCorrect){
+    var at = store.wrong.indexOf(id);
+    if(isCorrect){
+      if(at >= 0) store.wrong.splice(at, 1);   // 正解したら苦手ボックスから外す
+    } else if(at < 0){
+      store.wrong.push(id);
+    }
+  }
+
+  function recordQuizFinished(unitId, asked, correct){
+    var u = store.units[unitId] || { attempts:0, asked:0, correct:0, last:"" };
+    u.attempts += 1;
+    u.asked    += asked;
+    u.correct  += correct;
+    u.last      = todayKey();
+    store.units[unitId] = u;
+    if(store.days.indexOf(u.last) < 0){
+      store.days.push(u.last);
+      if(store.days.length > DAYS_MAX) store.days = store.days.slice(-DAYS_MAX);
+    }
+    saveStore();
+  }
+
+  function rememberAsked(unitId, questions){
+    var seen = store.recent[unitId] || [];
+    questions.forEach(function(q){
+      var at = seen.indexOf(q.id);
+      if(at >= 0) seen.splice(at, 1);
+      seen.push(q.id);
+    });
+    if(seen.length > RECENT_MAX) seen = seen.slice(-RECENT_MAX);
+    store.recent[unitId] = seen;
+    saveStore();
+  }
+
+  function wrongBoxQuestions(limit){
+    var out = [];
+    store.wrong.forEach(function(id){ if(QID_MAP[id]) out.push(QID_MAP[id]); });
+    return shuffleArray(out).slice(0, limit || SET_SIZE);
+  }
+  function wrongBoxCount(){
+    return store.wrong.filter(function(id){ return QID_MAP[id]; }).length;
+  }
+
+  function switchView(name){
+    ["setup","quiz","result","guide","stats"].forEach(function(v){
+      els["view"+v[0].toUpperCase()+v.slice(1)].hidden = (v !== name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function showError(msg){
+    els.errorText.textContent = msg;
+    els.errorBanner.hidden = false;
+  }
+  function clearError(){ els.errorBanner.hidden = true; }
+  els.errorClose.addEventListener("click", clearError);
+
+  function escapeHTML(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
+  // 《》で囲んだ部分を傍線にする
+  function markup(s){
+    return escapeHTML(s).replace(/《(.+?)》/g, '<span class="bosen">$1</span>');
+  }
+
+  // ---- 単元選び ----
+  function renderUnitGroups(){
+    els.unitGroups.innerHTML = "";
+    UNITS.forEach(function(group){
+      var wrap = document.createElement("div");
+      wrap.className = "unit-group";
+      var h3 = document.createElement("h3");
+      h3.textContent = group.chapter;
+      wrap.appendChild(h3);
+      var chips = document.createElement("div");
+      chips.className = "chips";
+      group.items.forEach(function(item){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = item.label;
+        btn.dataset.unitId = item.id;
+        btn.addEventListener("click", function(){ selectUnit(item); });
+        chips.appendChild(btn);
+      });
+      wrap.appendChild(chips);
+      els.unitGroups.appendChild(wrap);
+    });
+  }
+  renderUnitGroups();
+
+  function selectUnit(item){
+    selectedUnit = item;
+    Array.prototype.forEach.call(els.unitGroups.querySelectorAll(".chip"), function(chip){
+      chip.classList.toggle("active", chip.dataset.unitId === item.id);
+    });
+    els.selectedUnitLabel.textContent = item.label + (item.hint ? "（" + item.hint + "）" : "");
+    els.selectedUnitCount.textContent = " 全" + poolOf(item).length + "問";
+    els.selectedUnitBox.hidden = false;
+    els.btnMakeQuiz.disabled = false;
+    els.btnViewGuide.disabled = false;
+    clearError();
+  }
+
+  if(els.btnRange){
+    els.btnRange.addEventListener("click", function(){
+      var a = parseInt(els.rangeFrom.value, 10), b = parseInt(els.rangeTo.value, 10);
+      if(isNaN(a) || isNaN(b)){ showError("はじめとおわりの番号を数字で入れてください。"); return; }
+      if(a > b){ var t = a; a = b; b = t; }
+      a = Math.max(1, a); b = Math.min(CONFIG.maxNo, b);
+      var u = rangeUnit(a, b);
+      if(!poolOf(u).length){ showError("No." + a + "〜" + b + " には問題がありません。"); return; }
+      els.rangeFrom.value = a; els.rangeTo.value = b;
+      selectUnit(u);
+      els.selectedUnitBox.scrollIntoView({ block:"nearest" });
+    });
+  }
+
+  // ---- 出題 ----
+  function shuffleArray(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function shuffleChoices(q){
+    var order = shuffleArray(q.c.map(function(_, i){ return i; }));
+    var copy = {};
+    Object.keys(q).forEach(function(k){ copy[k] = q[k]; });
+    copy.c = order.map(function(i){ return q.c[i]; });
+    copy.a = order.indexOf(q.a);
+    return copy;
+  }
+
+  // 同じ語が1セットに重ならないように選ぶ（足りなければ重ねる）
+  function pickDistinct(list, n){
+    var used = {}, out = [], rest = [];
+    list.forEach(function(q){
+      if(out.length >= n){ return; }
+      if(q.w && used[q.w]){ rest.push(q); return; }
+      if(q.w) used[q.w] = true;
+      out.push(q);
+    });
+    return out.concat(rest).slice(0, n);
+  }
+
+  function pickQuizForUnit(unit){
+    var pool = poolOf(unit);
+    if(!pool.length) return null;
+    // 直近に出した問題をいったん後回しにして、同じ問題の再出現を減らす
+    var seen = store.recent[unit.id] || [];
+    var fresh = pool.filter(function(q){ return seen.indexOf(q.id) < 0; });
+    var picked;
+    if(fresh.length >= SET_SIZE){
+      picked = pickDistinct(shuffleArray(fresh), SET_SIZE);
+    } else {
+      // 未出題が足りなくなったら一巡したとみなし、記憶を流して全体から選び直す
+      picked = pickDistinct(shuffleArray(fresh).concat(
+        shuffleArray(pool.filter(function(q){ return fresh.indexOf(q) < 0; }))
+      ), SET_SIZE);
+      store.recent[unit.id] = [];
+    }
+    rememberAsked(unit.id, picked);
+    return picked.map(shuffleChoices);
+  }
+
+  function beginQuiz(questions, title){
+    quizData = questions;
+    currentIndex = 0; score = 0; results = [];
+    renderQuizDots();
+    els.quizUnit.textContent = title;
+    renderQuestion();
+    switchView("quiz");
+  }
+
+  function startQuizWith(questions, title){
+    if(!questions || !questions.length) return false;
+    isWrongReview = true;
+    beginQuiz(questions.map(shuffleChoices), title);
+    return true;
+  }
+
+  function startQuiz(){
+    clearError();
+    if(!selectedUnit) return;
+    isWrongReview = false;
+    var qs = pickQuizForUnit(selectedUnit);
+    if(!qs){
+      showError("「" + selectedUnit.label + "」の問題は準備中です。別の単元をお試しください。");
+      switchView("setup");
+      return;
+    }
+    beginQuiz(qs, CONFIG.unitWord + ": " + selectedUnit.label);
+  }
+
+  function renderQuizDots(){
+    els.quizDots.innerHTML = "";
+    quizData.forEach(function(){ els.quizDots.appendChild(document.createElement("span")); });
+    updateDots();
+  }
+  function updateDots(){
+    var dots = els.quizDots.children;
+    for(var i=0;i<dots.length;i++){
+      dots[i].className = "";
+      if(results[i] === "correct") dots[i].classList.add("done-correct");
+      else if(results[i] === "wrong") dots[i].classList.add("done-wrong");
+      else if(i === currentIndex) dots[i].classList.add("current");
+    }
+  }
+
+  function renderQuestion(){
+    var q = quizData[currentIndex];
+    els.quizCount.textContent = "問 " + (currentIndex+1) + " / " + quizData.length;
+    els.quizScore.textContent = "正解 " + score;
+    els.quizPrompt.textContent = q.p || "";
+    els.quizPrompt.hidden = !q.p;
+    els.quizQuestion.innerHTML = markup(q.q);
+    els.quizQuestion.classList.toggle("big", !!q.big);
+    els.quizSource.textContent = q.s || "";
+    els.quizSource.hidden = !q.s;
+    els.quizFeedback.hidden = true;
+    els.btnNextQuestion.hidden = true;
+    updateDots();
+
+    els.quizChoices.innerHTML = "";
+    var letters = ["A","B","C","D","E","F"];
+    q.c.forEach(function(choiceText, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice";
+      btn.innerHTML = '<span class="badge">' + letters[idx] + '</span><span></span>';
+      btn.querySelector("span:last-child").textContent = choiceText;
+      btn.addEventListener("click", function(){ onChoose(idx); });
+      els.quizChoices.appendChild(btn);
+    });
+  }
+
+  function onChoose(idx){
+    var q = quizData[currentIndex];
+    var buttons = els.quizChoices.querySelectorAll(".choice");
+    Array.prototype.forEach.call(buttons, function(b){ b.disabled = true; });
+
+    var isCorrect = (idx === q.a);
+    buttons[idx].classList.add(isCorrect ? "correct" : "incorrect");
+    if(!isCorrect) buttons[q.a].classList.add("correct");
+
+    if(isCorrect) score++;
+    results[currentIndex] = isCorrect ? "correct" : "wrong";
+    recordAnswer(q.id, isCorrect);
+    saveStore();
+    if(window.Tsukumo) Tsukumo.answer(isCorrect);   // 付喪神（道場共通/tsukumo）
+    updateDots();
+    els.quizScore.textContent = "正解 " + score;
+
+    els.feedbackVerdict.textContent = isCorrect ? "○ 正解！" : "× 残念、不正解";
+    els.feedbackVerdict.className = "verdict " + (isCorrect ? "correct" : "incorrect");
+    els.feedbackHead.textContent = q.h || "";
+    els.feedbackHead.hidden = !q.h;
+    els.feedbackExplanation.textContent = q.e || "";
+    if(q.t){
+      els.feedbackTranslationText.innerHTML = markup(q.t);
+      els.feedbackTranslation.hidden = false;
+    } else {
+      els.feedbackTranslation.hidden = true;
+    }
+    els.feedbackMeta.textContent = q.m || "";
+    els.feedbackMeta.hidden = !q.m;
+    els.quizFeedback.hidden = false;
+    els.btnNextQuestion.hidden = false;
+    els.btnNextQuestion.textContent = (currentIndex === quizData.length-1) ? "結果を見る" : "次の問題へ";
+    // 解説とボタンが画面の外に出ないように寄せる
+    try{
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      els.btnNextQuestion.scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
+    }catch(e){
+      els.btnNextQuestion.scrollIntoView(false);
+    }
+  }
+
+  els.btnNextQuestion.addEventListener("click", function(){
+    if(currentIndex < quizData.length-1){
+      currentIndex++;
+      renderQuestion();
+      els.quizCount.scrollIntoView({ block: "nearest" });
+    } else {
+      showResult();
+    }
+  });
+
+  function showResult(){
+    var total = quizData.length;
+    els.resultFrac.textContent = score + "/" + total;
+    var ratio = score/total;
+    var msg;
+    if(score === total) msg = "満点です！お見事な出来栄え。もう一つ別の範囲にも挑戦してみましょう。";
+    else if(ratio >= 0.7) msg = "よくできました。間違えた問題の解説を読み返して、仕上げていきましょう。";
+    else if(ratio >= 0.4) msg = "もう少しです。解説を読み直して、同じ範囲にもう一度挑戦してみましょう。";
+    else msg = CONFIG.lowScoreMessage;
+    els.resultMessage.textContent = msg;
+
+    if(window.Tsukumo) Tsukumo.finish(total, score);
+    if(selectedUnit && !isWrongReview){
+      recordQuizFinished(selectedUnit.id, total, score);
+    } else {
+      saveStore();
+    }
+
+    var wrongCount = results.filter(function(r){ return r === "wrong"; }).length;
+    els.btnWrongOnly.hidden = (wrongCount === 0);
+    if(wrongCount) els.btnWrongOnly.textContent = "間違えた" + wrongCount + "問だけもう一度";
+    els.btnGuideFromResult.hidden = !selectedUnit || isWrongReview;
+    els.btnNewQuiz.hidden = !selectedUnit || isWrongReview;
+
+    switchView("result");
+  }
+
+  els.btnRetryQuiz.addEventListener("click", function(){
+    beginQuiz(quizData.map(shuffleChoices), els.quizUnit.textContent);
+  });
+  els.btnNewQuiz.addEventListener("click", function(){ startQuiz(); });
+  els.btnChangeUnit.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnGuideFromResult.addEventListener("click", function(){ showGuide(); });
+  els.btnGuideBack.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnGuideQuiz.addEventListener("click", function(){ startQuiz(); });
+
+  // ---- 学習ガイド / 単語一覧 ----
+  function renderMarkdown(text){
+    try{
+      if(window.marked && typeof window.marked.parse === "function") return window.marked.parse(text);
+    }catch(e){}
+    return escapeHTML(text).replace(/\n/g, "<br>");
+  }
+
+  function wordListHTML(unit){
+    var rows = WORDS.filter(function(w){
+      return unit.from ? (w.no >= unit.from && w.no <= unit.to) : w.g === unit.id;
+    });
+    if(!rows.length) return "";
+    var html = '<h2>' + escapeHTML(unit.label) + ' の語</h2>'
+             + '<div style="overflow-x:auto"><table class="word-table"><thead><tr>'
+             + '<th>' + (unit.from ? "No." : "頁") + '</th><th>語</th><th>意味</th></tr></thead><tbody>';
+    rows.forEach(function(w){
+      html += '<tr><td class="no">' + (unit.from ? w.no : "p." + w.pg) + '</td>'
+           +  '<td class="w">' + escapeHTML(w.w) + (w.k ? '<small>' + escapeHTML(w.k) + (w.h ? "・" + escapeHTML(w.h) : "") + '</small>' : "") + '</td>'
+           +  '<td>' + escapeHTML(w.m) + (unit.from && w.pg ? ' <span style="color:var(--ink-soft);font-size:.78rem">p.' + w.pg + '</span>' : "") + '</td></tr>';
+    });
+    return html + '</tbody></table></div>';
+  }
+
+  function showGuide(){
+    clearError();
+    if(!selectedUnit) return;
+    var html = GUIDES[selectedUnit.id] ? renderMarkdown(GUIDES[selectedUnit.id]) : wordListHTML(selectedUnit);
+    els.guideContent.innerHTML = html || "<p>「" + escapeHTML(selectedUnit.label) + "」のガイドは準備中です。</p>";
+    switchView("guide");
+  }
+
+  // ===================== 記録画面 =====================
+  function pct(n, d){ return d ? Math.round(n / d * 100) : 0; }
+
+  function dayKey(d){
+    function p(x){ return (x<10?"0":"") + x; }
+    return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+  }
+  function streakDays(){
+    if(!store.days.length) return 0;
+    var set = {};
+    store.days.forEach(function(d){ set[d] = true; });
+    var n = 0, cur = new Date();
+    if(!set[dayKey(cur)]) cur.setDate(cur.getDate() - 1);   // 今日まだなら昨日から数える
+    while(set[dayKey(cur)]){ n++; cur.setDate(cur.getDate() - 1); }
+    return n;
+  }
+
+  function calendarHTML(){
+    var now = new Date();
+    var year = now.getFullYear(), month = now.getMonth();
+    var first = new Date(year, month, 1).getDay();
+    var last = new Date(year, month+1, 0).getDate();
+    var set = {};
+    store.days.forEach(function(d){ set[d] = true; });
+    var html = '<div class="cal">';
+    ["日","月","火","水","木","金","土"].forEach(function(w){ html += '<span class="head">' + w + '</span>'; });
+    for(var i=0;i<first;i++) html += '<span></span>';
+    for(var d=1; d<=last; d++){
+      var cls = [];
+      if(set[dayKey(new Date(year, month, d))]) cls.push("on");
+      if(d === now.getDate()) cls.push("today");
+      html += '<span class="' + cls.join(" ") + '">' + d + '</span>';
+    }
+    return html + '</div>';
+  }
+
+  function renderStats(){
+    var uids = Object.keys(store.units);
+    var totalAttempts = 0, totalAsked = 0, totalCorrect = 0;
+    uids.forEach(function(u){
+      totalAttempts += store.units[u].attempts;
+      totalAsked    += store.units[u].asked;
+      totalCorrect  += store.units[u].correct;
+    });
+
+    var html = "";
+    if(!storageOK){
+      html += '<p class="stats-empty">このブラウザでは記録を保存できない設定になっています（プライベートモードなど）。'
+           +  'その場合でも、いま解いている分の「間違えた問題だけもう一度」は使えます。</p>';
+    }
+    if(!totalAttempts){
+      html += '<p class="stats-empty">まだ記録がありません。範囲を選んで10問解くと、ここに正答率と学習した日が残ります。</p>';
+      els.statsBody.innerHTML = html;
+      return;
+    }
+
+    html += '<div class="stat-grid">'
+         +  '<div class="stat-tile"><span class="k">挑戦した回数</span><span class="v">' + totalAttempts + '<small>回</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">解いた問題</span><span class="v">' + totalAsked + '<small>問</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">通算の正答率</span><span class="v">' + pct(totalCorrect, totalAsked) + '<small>%</small></span></div>'
+         +  '<div class="stat-tile"><span class="k">連続学習日数</span><span class="v">' + streakDays() + '<small>日</small></span></div>'
+         +  '</div>';
+
+    var wn = wrongBoxCount();
+    html += '<div class="stats-section-title">苦手ボックス</div>';
+    if(wn){
+      html += '<div class="wrongbox-line"><span>間違えたまま正解していない問題が <strong>' + wn + '問</strong> あります。</span>'
+           +  '<button type="button" class="btn btn-primary" id="btn-wrongbox-2">ここから10問解く</button></div>';
+    } else {
+      html += '<p class="stats-empty">いまは空です。間違えた問題がここにたまり、正解すると消えます。</p>';
+    }
+
+    uids.sort(function(a,b){
+      return pct(store.units[a].correct, store.units[a].asked) - pct(store.units[b].correct, store.units[b].asked);
+    });
+    html += '<div class="stats-section-title">' + CONFIG.unitWord + 'ごとの成績（正答率の低い順）</div>';
+    html += '<div style="overflow-x:auto"><table class="stat-table"><thead><tr>'
+         +  '<th>' + CONFIG.unitWord + '</th><th class="num">挑戦</th><th class="num">正答率</th><th style="width:90px"></th><th class="num">最終</th>'
+         +  '</tr></thead><tbody>';
+    uids.forEach(function(uid){
+      var u = store.units[uid];
+      var r = pct(u.correct, u.asked);
+      var cls = r < 50 ? "low" : (r < 80 ? "mid" : "");
+      html += '<tr><td>' + escapeHTML(unitLabelOf(uid)) + '</td>'
+           +  '<td class="num">' + u.attempts + '回</td>'
+           +  '<td class="num">' + r + '%</td>'
+           +  '<td><span class="rate-bar"><i class="' + cls + '" style="width:' + r + '%"></i></span></td>'
+           +  '<td class="num">' + (u.last || "-").slice(5).replace("-", "/") + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="stats-section-title">今月の学習した日</div>' + calendarHTML();
+
+    els.statsBody.innerHTML = html;
+    var btn2 = document.getElementById("btn-wrongbox-2");
+    if(btn2) btn2.addEventListener("click", openWrongBox);
+  }
+
+  function openWrongBox(){
+    clearError();
+    var qs = wrongBoxQuestions(SET_SIZE);
+    if(!qs.length){
+      showError("苦手ボックスは空です。まずは範囲を選んで挑戦してみましょう。");
+      switchView("setup");
+      return;
+    }
+    startQuizWith(qs, "苦手ボックス(" + qs.length + "問)");
+  }
+
+  function showStats(){ clearError(); renderStats(); switchView("stats"); }
+
+  els.btnStats.addEventListener("click", showStats);
+  els.btnStatsFromResult.addEventListener("click", showStats);
+  els.btnStatsBack.addEventListener("click", function(){ clearError(); refreshWrongBoxButton(); switchView("setup"); });
+  els.btnWrongbox.addEventListener("click", openWrongBox);
+
+  els.btnStatsReset.addEventListener("click", function(){
+    if(!window.confirm("これまでの記録と苦手ボックスをすべて消します。よろしいですか？")) return;
+    store = emptyStore();
+    try{ window.localStorage.removeItem(CONFIG.storeKey); }catch(e){}
+    renderStats();
+  });
+
+  els.btnWrongOnly.addEventListener("click", function(){
+    var wrong = quizData.filter(function(_, i){ return results[i] === "wrong"; });
+    if(!wrong.length) return;
+    startQuizWith(wrong, "間違えた問題の解き直し(" + wrong.length + "問)");
+  });
+
+  function refreshWrongBoxButton(){
+    var n = wrongBoxCount();
+    els.btnWrongbox.textContent = n ? ("苦手ボックスから10問(" + n + "問たまっています)") : "苦手ボックスから10問";
+    els.btnWrongbox.disabled = (n === 0);
+  }
+  refreshWrongBoxButton();
+
+  els.btnMakeQuiz.addEventListener("click", function(){ startQuiz(); });
+  els.btnViewGuide.addEventListener("click", function(){ showGuide(); });
+})();
+</script>
+<script src="tsukumo.js" data-subject="kanbun"></script>
+<script src="riyou.js" data-site="kanbun"></script>
+</body>
+</html>
